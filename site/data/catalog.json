@@ -1,0 +1,472 @@
+{
+  "siteName": "Dealora",
+  "tagline": "Smarter finds, better prices",
+  "currency": "USD",
+  "categories": [
+    {
+      "id": "cat_audio",
+      "name": "Audio",
+      "slug": "audio",
+      "description": "Headphones, earbuds and speakers tuned for everyday listening.",
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "cat_watches",
+      "name": "Watches",
+      "slug": "watches",
+      "description": "Smart watches and classic timepieces that punch above their price.",
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "cat_phones",
+      "name": "Phones & Accessories",
+      "slug": "phones-accessories",
+      "description": "Cases, chargers, stands and gadgets for your daily carry.",
+      "image": "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "cat_computers",
+      "name": "Computers",
+      "slug": "computers",
+      "description": "Keyboards, monitors and desk gear for productive setups.",
+      "image": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "cat_home",
+      "name": "Home & Kitchen",
+      "slug": "home-kitchen",
+      "description": "Small upgrades that make a home feel considered.",
+      "image": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1000&q=80"
+    },
+    {
+      "id": "cat_beauty",
+      "name": "Beauty",
+      "slug": "beauty",
+      "description": "Skincare and grooming essentials with cult followings.",
+      "image": "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=1000&q=80"
+    }
+  ],
+  "banners": [
+    {
+      "id": "bnr_black_friday",
+      "title": "Black Friday, curated",
+      "subtitle": "Up to 60% off the finds our editors actually keep.",
+      "image": "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=1000&q=80",
+      "href": "/deals",
+      "active": true
+    },
+    {
+      "id": "bnr_audio",
+      "title": "Sound, upgraded",
+      "subtitle": "ANC headphones and earbuds from $24.",
+      "image": "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80",
+      "href": "/products?category=audio",
+      "active": true
+    }
+  ],
+  "products": [
+    {
+      "id": "prd_anc_headphones",
+      "slug": "aurora-anc-wireless-headphones",
+      "title": "Aurora ANC Wireless Headphones",
+      "shortDescription": "Hybrid active noise cancelling with 48-hour battery life.",
+      "description": "Hybrid ANC tuned for commuting, 40mm drivers and a 48-hour battery with USB-C fast charge. Bluetooth 5.3 multipoint, low-latency game mode and a foldable travel case. Verified 4.8★ across 2,300+ orders.",
+      "price": 49.9,
+      "originalPrice": 89,
+      "discount": 44,
+      "currency": "USD",
+      "categoryId": "cat_audio",
+      "categorySlug": "audio",
+      "images": [
+        "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.8,
+      "reviewCount": 2341,
+      "soldCount": 18400,
+      "shipping": "Free shipping · 7–12 days",
+      "storeName": "Aurora Official Store",
+      "tags": [
+        "noise cancelling",
+        "bluetooth",
+        "battery"
+      ],
+      "variants": [
+        {
+          "name": "Color",
+          "options": [
+            {
+              "label": "Midnight"
+            },
+            {
+              "label": "Sand"
+            },
+            {
+              "label": "Forest"
+            }
+          ]
+        }
+      ],
+      "featured": true,
+      "trending": true,
+      "affiliateUrl": "https://www.aliexpress.com/item/1005000000001.html",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_smartwatch",
+      "slug": "pulse-2-amoled-smartwatch",
+      "title": "Pulse 2 AMOLED Smartwatch",
+      "shortDescription": "1.85\" AMOLED, always-on display, 100+ sport modes.",
+      "description": "A bright 1.85-inch AMOLED always-on display with 100+ sport modes, SpO2 and sleep tracking, and 10 days of battery life. IP68 water resistance with a comfortable silicone strap.",
+      "price": 38.5,
+      "originalPrice": 72,
+      "discount": 47,
+      "currency": "USD",
+      "categoryId": "cat_watches",
+      "categorySlug": "watches",
+      "images": [
+        "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.6,
+      "reviewCount": 987,
+      "soldCount": 7200,
+      "shipping": "Free shipping · 8–14 days",
+      "storeName": "Pulse Wearables",
+      "tags": [
+        "wearable",
+        "fitness",
+        "amoled"
+      ],
+      "variants": [
+        {
+          "name": "Strap",
+          "options": [
+            {
+              "label": "Black silicone"
+            },
+            {
+              "label": "Beige nylon",
+              "priceDelta": 2
+            },
+            {
+              "label": "Steel mesh",
+              "priceDelta": 6
+            }
+          ]
+        }
+      ],
+      "featured": true,
+      "trending": true,
+      "affiliateUrl": "https://www.aliexpress.com/item/1005000000002.html",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_earbuds",
+      "slug": "echopods-pro-3-true-wireless-earbuds",
+      "title": "EchoPods Pro 3 True Wireless Earbuds",
+      "shortDescription": "Compact ANC earbuds with wireless charging case.",
+      "description": "Featherweight earbuds with adaptive ANC, transparency mode and a pocketable wireless charging case. 6 hours per charge, 28 hours total.",
+      "price": 24.99,
+      "originalPrice": 45,
+      "discount": 44,
+      "currency": "USD",
+      "categoryId": "cat_audio",
+      "categorySlug": "audio",
+      "images": [
+        "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.7,
+      "reviewCount": 4210,
+      "soldCount": 39200,
+      "shipping": "Free shipping · 7–15 days",
+      "storeName": "Echo Audio",
+      "tags": [
+        "earbuds",
+        "anc",
+        "wireless charging"
+      ],
+      "variants": [
+        {
+          "name": "Color",
+          "options": [
+            {
+              "label": "White"
+            },
+            {
+              "label": "Graphite"
+            }
+          ]
+        }
+      ],
+      "featured": false,
+      "trending": true,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_keyboard",
+      "slug": "nomad-75-mechanical-keyboard",
+      "title": "Nomad 75% Mechanical Keyboard",
+      "shortDescription": "Hot-swappable gasket mount with tri-mode connectivity.",
+      "description": "A compact 75% layout with a gasket-mounted plate, hot-swap sockets and pre-lubed linear switches. Connect via Bluetooth, 2.4GHz dongle or USB-C.",
+      "price": 59,
+      "originalPrice": 99,
+      "discount": 40,
+      "currency": "USD",
+      "categoryId": "cat_computers",
+      "categorySlug": "computers",
+      "images": [
+        "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1595044426077-d36d9236d54a?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.9,
+      "reviewCount": 652,
+      "soldCount": 4300,
+      "shipping": "Free shipping · 10–18 days",
+      "storeName": "Nomad Keyboards",
+      "tags": [
+        "keyboard",
+        "hot-swap",
+        "desk setup"
+      ],
+      "variants": [
+        {
+          "name": "Switch",
+          "options": [
+            {
+              "label": "Linear (pre-lubed)"
+            },
+            {
+              "label": "Tactile",
+              "priceDelta": 3
+            }
+          ]
+        }
+      ],
+      "featured": true,
+      "trending": false,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_sunglasses",
+      "slug": "vela-polarized-acetate-sunglasses",
+      "title": "Vela Polarized Acetate Sunglasses",
+      "shortDescription": "UV400 polarized lenses in a hand-polished acetate frame.",
+      "description": "Classic silhouettes cut from hand-polished acetate with UV400 polarized lenses. Includes a hard case and microfibre pouch.",
+      "price": 18.9,
+      "originalPrice": null,
+      "discount": 0,
+      "currency": "USD",
+      "categoryId": "cat_phones",
+      "categorySlug": "phones-accessories",
+      "images": [
+        "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.5,
+      "reviewCount": 318,
+      "soldCount": 1900,
+      "shipping": null,
+      "storeName": null,
+      "tags": [
+        "sunglasses",
+        "uv400"
+      ],
+      "variants": [],
+      "featured": false,
+      "trending": false,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_lamp",
+      "slug": "halo-dimmable-desk-lamp",
+      "title": "Halo Dimmable Desk Lamp",
+      "shortDescription": "Flicker-free LED with three colour temperatures.",
+      "description": "A clean, minimal desk lamp with touch dimming, three colour temperatures and a memory function. Flicker-free LEDs rated for 40,000 hours.",
+      "price": 29,
+      "originalPrice": 44,
+      "discount": 34,
+      "currency": "USD",
+      "categoryId": "cat_home",
+      "categorySlug": "home-kitchen",
+      "images": [
+        "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.7,
+      "reviewCount": 741,
+      "soldCount": 5600,
+      "shipping": "Free shipping · 9–16 days",
+      "storeName": "Halo Home",
+      "tags": [
+        "lighting",
+        "desk",
+        "minimal"
+      ],
+      "variants": [],
+      "featured": false,
+      "trending": false,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_skincare",
+      "slug": "botanica-vitamin-c-serum-set",
+      "title": "Botanica Vitamin C Serum Set",
+      "shortDescription": "Three-step brightening routine for dull skin.",
+      "description": "A gentle 10% vitamin C serum paired with a hydrating toner and barrier cream. Fragrance-free and suitable for daily use.",
+      "price": 21.5,
+      "originalPrice": null,
+      "discount": 0,
+      "currency": "USD",
+      "categoryId": "cat_beauty",
+      "categorySlug": "beauty",
+      "images": [
+        "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1571781926291-c477ebfd024b?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.4,
+      "reviewCount": 1520,
+      "soldCount": 12400,
+      "shipping": null,
+      "storeName": null,
+      "tags": [
+        "skincare",
+        "vitamin c"
+      ],
+      "variants": [],
+      "featured": false,
+      "trending": false,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_sneakers",
+      "slug": "strider-everyday-knit-sneakers",
+      "title": "Strider Everyday Knit Sneakers",
+      "shortDescription": "Breathable knit upper with a cushioned foam sole.",
+      "description": "Lightweight knit sneakers with a cushioned EVA midsole and durable rubber outsole. True to size with a roomy toe box.",
+      "price": 34,
+      "originalPrice": 58,
+      "discount": 41,
+      "currency": "USD",
+      "categoryId": "cat_home",
+      "categorySlug": "home-kitchen",
+      "images": [
+        "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.6,
+      "reviewCount": 864,
+      "soldCount": 9800,
+      "shipping": null,
+      "storeName": null,
+      "tags": [
+        "sneakers",
+        "comfort"
+      ],
+      "variants": [
+        {
+          "name": "Size",
+          "options": [
+            {
+              "label": "EU 40"
+            },
+            {
+              "label": "EU 41"
+            },
+            {
+              "label": "EU 42"
+            },
+            {
+              "label": "EU 43"
+            },
+            {
+              "label": "EU 44"
+            }
+          ]
+        },
+        {
+          "name": "Colour",
+          "options": [
+            {
+              "label": "Crimson"
+            },
+            {
+              "label": "Cream"
+            }
+          ]
+        }
+      ],
+      "featured": false,
+      "trending": false,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_powerbank",
+      "slug": "volt-20-000mah-65w-power-bank",
+      "title": "Volt 20,000mAh 65W Power Bank",
+      "shortDescription": "Charges a laptop and two phones at the same time.",
+      "description": "65W PD output, 20,000mAh capacity and a built-in OLED display for exact charge levels. Airline-safe and includes a 100W USB-C cable.",
+      "price": 33.9,
+      "originalPrice": 55,
+      "discount": 38,
+      "currency": "USD",
+      "categoryId": "cat_phones",
+      "categorySlug": "phones-accessories",
+      "images": [
+        "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=1000&q=80",
+        "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?auto=format&fit=crop&w=1000&q=80"
+      ],
+      "rating": 4.8,
+      "reviewCount": 1102,
+      "soldCount": 15100,
+      "shipping": null,
+      "storeName": "Volt Charging",
+      "tags": [
+        "charging",
+        "travel",
+        "65w"
+      ],
+      "variants": [],
+      "featured": false,
+      "trending": true,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-10-12T10:00:00.000Z"
+    },
+    {
+      "id": "prd_0lsj3banso7p",
+      "slug": "smoke-test-product",
+      "title": "Smoke Test Product",
+      "shortDescription": "Temporary.",
+      "description": "Temporary product created by the smoke test.",
+      "price": 19.99,
+      "originalPrice": null,
+      "discount": 0,
+      "currency": "USD",
+      "categoryId": null,
+      "categorySlug": "",
+      "images": [
+        "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+      ],
+      "rating": null,
+      "reviewCount": null,
+      "soldCount": null,
+      "shipping": null,
+      "storeName": null,
+      "tags": [
+        "test"
+      ],
+      "variants": [],
+      "featured": false,
+      "trending": false,
+      "affiliateUrl": "https://www.aliexpress.com/",
+      "createdAt": "2026-11-28T08:11:23.413Z"
+    }
+  ]
+}

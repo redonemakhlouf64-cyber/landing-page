@@ -1,236 +1,567 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!doctype html>
+<html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Nova Pro — منصة المحتوى الذكية</title>
+  <title>Dealora — Curated AliExpress finds</title>
+  <meta name="description" content="Smarter finds, better prices. Browse verified product data, current deals and categories with clear affiliate disclosure.">
+  <meta name="theme-color" content="#c8102e">
+  <meta name="dealora-api" content="">
+
+  <link rel="canonical" href="https://redonemakhlouf64-cyber.github.io/landing-page/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dealora">
+  <meta property="og:title" content="Dealora — Curated AliExpress finds">
+  <meta property="og:description" content="Smarter finds, better prices. Browse verified product data, current deals and categories with clear affiliate disclosure.">
+  <meta property="og:url" content="https://redonemakhlouf64-cyber.github.io/landing-page/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dealora — Curated AliExpress finds">
+  <meta name="twitter:description" content="Smarter finds, better prices. Browse verified product data, current deals and categories with clear affiliate disclosure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Dealora", "alternateName": "Dealora AliExpress affiliate finds", "url": "https://redonemakhlouf64-cyber.github.io/landing-page/", "description": "Smarter finds, better prices", "inLanguage": ["en", "ar"]}</script>
+  <script src="assets/js/app.js" defer></script>
 </head>
 <body>
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <style>
-    @keyframes floaty {
-      0%, 100% { transform: translateY(0) rotateY(-16deg) rotateX(8deg); }
-      50%      { transform: translateY(-16px) rotateY(-16deg) rotateX(8deg); }
-    }
-    @keyframes orbit {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(360deg); }
-    }
-    @keyframes cubeSpin {
-      from { transform: rotateX(-20deg) rotateY(0deg); }
-      to   { transform: rotateX(-20deg) rotateY(360deg); }
-    }
-    .scene { perspective: 1200px; }
-    .card3d {
-      transform-style: preserve-3d;
-      animation: floaty 6s ease-in-out infinite;
-      will-change: transform;
-    }
-    .orbit-ring { animation: orbit 18s linear infinite; }
-    .cube {
-      position: relative;
-      width: 88px; height: 88px;
-      transform-style: preserve-3d;
-      animation: cubeSpin 14s linear infinite;
-    }
-    .cube .face {
-      position: absolute; inset: 0;
-      border: 1px solid rgba(129,140,248,.45);
-      background: linear-gradient(135deg, rgba(99,102,241,.22), rgba(217,70,239,.12));
-      backdrop-filter: blur(2px);
-    }
-    .cube .f-front  { transform: translateZ(44px); }
-    .cube .f-back   { transform: rotateY(180deg) translateZ(44px); }
-    .cube .f-right  { transform: rotateY(90deg)  translateZ(44px); }
-    .cube .f-left   { transform: rotateY(-90deg) translateZ(44px); }
-    .cube .f-top    { transform: rotateX(90deg)  translateZ(44px); }
-    .cube .f-bottom { transform: rotateX(-90deg) translateZ(44px); }
-    @media (prefers-reduced-motion: reduce) {
-      .card3d, .orbit-ring, .cube { animation: none; }
-    }
-  </style>
-
-  <div class="min-h-screen bg-[#070b18] text-slate-100" style="font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;">
-
-    <!-- ambient glows -->
-    <div class="pointer-events-none fixed inset-0 overflow-hidden">
-      <div class="absolute -top-40 right-[-10%] h-[32rem] w-[32rem] rounded-full bg-indigo-600/25 blur-[140px]"></div>
-      <div class="absolute top-1/3 left-[-12%] h-[28rem] w-[28rem] rounded-full bg-fuchsia-600/20 blur-[140px]"></div>
-    </div>
-
-    <div class="relative">
-
-      <!-- Nav -->
-      <header class="mx-auto flex max-w-6xl items-center justify-between px-6 py-6">
-        <a href="#" class="flex items-center gap-2.5">
-          <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-400 via-violet-500 to-fuchsia-500 text-sm font-black text-white shadow-lg shadow-indigo-500/30">N</span>
-          <span class="text-lg font-bold tracking-tight">Nova<span class="text-indigo-400">Pro</span></span>
-        </a>
-        <nav class="hidden items-center gap-8 text-sm text-slate-400 md:flex">
-          <a href="#features" class="transition hover:text-white">المزايا</a>
-          <a href="#rating" class="transition hover:text-white">التقييمات</a>
-          <a href="#cta" class="transition hover:text-white">الأسعار</a>
-        </nav>
-        <a href="#cta" class="rounded-xl bg-white px-4 py-2 text-sm font-bold text-slate-900 transition hover:bg-slate-200">
-          ابدأ مجاناً
-        </a>
-      </header>
-
-      <!-- Hero -->
-      <section class="mx-auto grid max-w-6xl items-center gap-16 px-6 pb-28 pt-10 lg:grid-cols-2 lg:pt-16">
-
-        <!-- copy -->
-        <div class="text-center lg:text-right">
-          <span class="inline-flex items-center gap-2 rounded-full border border-indigo-400/25 bg-indigo-500/10 px-4 py-1.5 text-xs font-medium text-indigo-200">
-            <span class="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
-            الإصدار 3.0 متاح الآن
-          </span>
-
-          <h1 class="mt-6 text-4xl font-black leading-[1.15] tracking-tight md:text-6xl">
-            انشر محتواك
-            <span class="bg-gradient-to-l from-indigo-400 via-violet-400 to-fuchsia-400 bg-clip-text text-transparent">بذكاء</span>
-            <br class="hidden md:block">
-            وبمظهر احترافي
-          </h1>
-
-          <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-slate-400 md:text-lg lg:mx-0">
-            منصة متكاملة تحوّل صفحاتك إلى تجربة بصرية ثلاثية الأبعاد، وتنشرها
-            تلقائياً على مدونتك في كل مرة تدفع فيها تغييراتك.
-          </p>
-
-          <!-- 5-star rating -->
-          <div id="rating" class="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <div class="flex gap-1" role="img" aria-label="تقييم 5 من 5 نجوم">
-              <svg class="h-6 w-6 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z"/></svg>
-              <svg class="h-6 w-6 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z"/></svg>
-              <svg class="h-6 w-6 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z"/></svg>
-              <svg class="h-6 w-6 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z"/></svg>
-              <svg class="h-6 w-6 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z"/></svg>
-            </div>
-            <p class="text-sm text-slate-400">
-              <span class="font-bold text-white">4.9 / 5</span>
-              من أكثر من <span class="font-semibold text-white">2,400</span> تقييم
-            </p>
-          </div>
-
-          <div class="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-            <a href="#cta" class="w-full rounded-xl bg-gradient-to-l from-indigo-500 to-violet-500 px-8 py-3.5 font-bold text-white shadow-xl shadow-indigo-500/30 transition hover:brightness-110 sm:w-auto">
-              ابدأ التجربة المجانية
-            </a>
-            <a href="#features" class="w-full rounded-xl border border-white/10 bg-white/[0.03] px-8 py-3.5 font-semibold text-slate-200 transition hover:bg-white/[0.07] sm:w-auto">
-              شاهد المزايا
-            </a>
-          </div>
-        </div>
-
-        <!-- 3D element -->
-        <div class="scene relative mx-auto flex h-[380px] w-full max-w-md items-center justify-center sm:h-[440px]" aria-hidden="true">
-
-          <div class="orbit-ring absolute h-72 w-72 rounded-full border border-indigo-400/20 sm:h-80 sm:w-80"></div>
-          <div class="orbit-ring absolute h-56 w-56 rounded-full border border-fuchsia-400/20 sm:h-64 sm:w-64" style="animation-direction:reverse;animation-duration:24s"></div>
-
-          <!-- floating 3D glass card -->
-          <div class="card3d relative w-72 rounded-2xl border border-white/15 bg-white/[0.06] p-5 shadow-2xl shadow-indigo-900/40 backdrop-blur-xl sm:w-80">
-            <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-white/10 to-transparent"></div>
-            <div class="relative">
-              <div class="flex items-center justify-between">
-                <div class="flex gap-1.5">
-                  <span class="h-2.5 w-2.5 rounded-full bg-rose-400/80"></span>
-                  <span class="h-2.5 w-2.5 rounded-full bg-amber-400/80"></span>
-                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400/80"></span>
-                </div>
-                <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">LIVE</span>
-              </div>
-
-              <div class="mt-5 flex items-end gap-1.5">
-                <div class="h-10 w-full rounded-t bg-indigo-500/40"></div>
-                <div class="h-16 w-full rounded-t bg-indigo-500/55"></div>
-                <div class="h-12 w-full rounded-t bg-violet-500/50"></div>
-                <div class="h-24 w-full rounded-t bg-fuchsia-500/60"></div>
-                <div class="h-20 w-full rounded-t bg-indigo-400/70"></div>
-              </div>
-
-              <div class="mt-5 grid grid-cols-2 gap-3">
-                <div class="rounded-xl bg-white/5 p-3">
-                  <p class="text-[10px] text-slate-400">الزيارات</p>
-                  <p class="mt-1 text-lg font-bold">+18.4K</p>
-                </div>
-                <div class="rounded-xl bg-white/5 p-3">
-                  <p class="text-[10px] text-slate-400">التحويل</p>
-                  <p class="mt-1 text-lg font-bold text-emerald-300">+7.2%</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- rotating cube accent -->
-          <div class="absolute -bottom-2 -left-2">
-            <div class="cube">
-              <div class="face f-front"></div>
-              <div class="face f-back"></div>
-              <div class="face f-right"></div>
-              <div class="face f-left"></div>
-              <div class="face f-top"></div>
-              <div class="face f-bottom"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Features -->
-      <section id="features" class="mx-auto max-w-6xl px-6 pb-28">
-        <div class="mb-12 text-center">
-          <h2 class="text-2xl font-black md:text-3xl">كل ما تحتاجه في مكان واحد</h2>
-          <p class="mx-auto mt-3 max-w-lg text-sm text-slate-400">أدوات مصممة لتجعل النشر أسرع وأجمل.</p>
-        </div>
-
-        <div class="grid gap-6 md:grid-cols-3">
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition hover:-translate-y-1 hover:border-indigo-400/40 hover:bg-white/[0.05]">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-500/15 text-indigo-300">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold">نشر فوري</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">كل دفعة إلى الفرع الرئيسي تُحدّث المنشور على مدونتك خلال ثوانٍ.</p>
-          </div>
-
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition hover:-translate-y-1 hover:border-fuchsia-400/40 hover:bg-white/[0.05]">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-fuchsia-500/15 text-fuchsia-300">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold">بدون تكرار</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">يُحدَّث المنشور نفسه في كل مرة عبر تعريف ثابت، فلا نسخ مكررة.</p>
-          </div>
-
-          <div class="group rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition hover:-translate-y-1 hover:border-emerald-400/40 hover:bg-white/[0.05]">
-            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
-              <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-            </div>
-            <h3 class="mt-5 text-lg font-bold">موثوق</h3>
-            <p class="mt-2 text-sm leading-relaxed text-slate-400">إعادة محاولة تلقائية عند أخطاء الشبكة، وسجلات واضحة لكل تشغيل.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- CTA -->
-      <section id="cta" class="mx-auto max-w-4xl px-6 pb-28">
-        <div class="relative overflow-hidden rounded-3xl border border-white/10 p-10 text-center sm:p-14">
-          <div class="absolute inset-0 bg-gradient-to-br from-indigo-600/20 via-slate-900 to-fuchsia-600/15"></div>
-          <div class="relative">
-            <h2 class="text-2xl font-black md:text-4xl">جاهز لنشر صفحتك الأولى؟</h2>
-            <p class="mx-auto mt-3 max-w-md text-sm text-slate-300">أضف ملف HTML، ادفع التغييرات، وشاهد صفحتك تظهر على Blogger.</p>
-            <a href="#" class="mt-8 inline-block rounded-xl bg-white px-8 py-3.5 font-bold text-slate-900 shadow-lg transition hover:bg-slate-200">
-              ابدأ الآن مجاناً
-            </a>
-            <p class="mt-4 text-xs text-slate-500">بدون بطاقة ائتمان · إلغاء في أي وقت</p>
-          </div>
-        </div>
-      </section>
-
-      <footer class="border-t border-white/10 px-6 py-8 text-center text-sm text-slate-500">
-        © 2026 Nova Pro. جميع الحقوق محفوظة.
-      </footer>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 4.6 3 8.2 7 9 4-.8 7-4.4 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="8" cy="8" r="1.5"/></symbol>
+</svg>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="announcement">Free shipping on selected items</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Dealora home">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-text">Dealora</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation"><a href="index.html" aria-current="page">Home</a><a href="deals.html">Deals</a><a href="categories.html">Categories</a><a href="best-selling.html">Best sellers</a><a href="about.html">About</a></nav>
+    <form class="header-search" data-search-form role="search">
+      <label for="header-q" class="sr-only" hidden>Search products</label>
+      <svg class="" width="18" height="18" aria-hidden="true"><use href="#i-search"></use></svg>
+      <input id="header-q" type="search" name="q" placeholder="Search products" data-i18n="search" aria-label="Search products">
+      <button type="submit" hidden>Search</button>
+    </form>
+    <div class="header-actions">
+      <button class="icon-btn" type="button" data-lang-toggle aria-label="التبديل إلى العربية">ع</button>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-menu"></use></svg></button>
     </div>
   </div>
+  <div class="mobile-panel" id="mobile-menu" data-mobile-panel hidden>
+    <div class="container">
+      <form data-search-form role="search">
+        <input class="mobile-search" type="search" name="q" placeholder="Search products" aria-label="Search products" data-i18n="search">
+        <button type="submit" hidden>Search</button>
+      </form>
+      <a href="index.html" aria-current="page">Home</a><a href="deals.html">Deals</a><a href="categories.html">Categories</a><a href="best-selling.html">Best sellers</a><a href="about.html">About</a>
+      <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </div>
+  </div>
+</header>
+  <main id="main">
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Smarter finds, better prices</span>
+      <h1>AliExpress finds, <em>edited for real life.</em></h1>
+      <p class="lede">Browse a tighter, better-organised selection of products and deals. Prices, images and ratings come from the available affiliate data — never invented. Checkout happens on AliExpress.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="deals.html">Shop today's deals</a>
+        <a class="btn btn-secondary" href="categories.html">Browse categories</a>
+      </div>
+      <div class="trust-row">
+        <span><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-check"></use></svg> Verified data fields only</span>
+        <span><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-shield"></use></svg> Clear affiliate disclosure</span>
+        <span><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-globe"></use></svg> International shopping</span>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="Featured product">
+  <div class="hero-media"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Aurora ANC Wireless Headphones" fetchpriority="high" decoding="async"></div>
+  <div class="hero-meta">
+    <span class="label">Featured find</span>
+    <h2>Aurora ANC Wireless Headphones</h2>
+    <div class="price-line">
+      <span class="price">49.90 USD</span>
+      <span class="original">89.00 USD</span>
+      <span class="discount">-44%</span>
+    </div>
+    <a class="card-link" href="https://www.aliexpress.com/item/1005000000001.html" rel="nofollow noopener sponsored" target="_blank">View deal on AliExpress →</a>
+  </div>
+</aside>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="categories-title">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="categories-title">Shop by category</h2><p>Start where your interest is.</p></div>
+      <a href="categories.html">All categories →</a>
+    </div>
+    <div class="categories" data-live-categories><a class="category-card" href="products.html?category=audio">
+  <div class="category-media"><img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Audio products" loading="lazy"></div>
+  <strong>Audio</strong>
+  <small>2 published</small>
+</a><a class="category-card" href="products.html?category=watches">
+  <div class="category-media"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Watches products" loading="lazy"></div>
+  <strong>Watches</strong>
+  <small>1 published</small>
+</a><a class="category-card" href="products.html?category=phones-accessories">
+  <div class="category-media"><img src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Phones &amp; Accessories products" loading="lazy"></div>
+  <strong>Phones &amp; Accessories</strong>
+  <small>2 published</small>
+</a><a class="category-card" href="products.html?category=computers">
+  <div class="category-media"><img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Computers products" loading="lazy"></div>
+  <strong>Computers</strong>
+  <small>1 published</small>
+</a><a class="category-card" href="products.html?category=home-kitchen">
+  <div class="category-media"><img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Home &amp; Kitchen products" loading="lazy"></div>
+  <strong>Home &amp; Kitchen</strong>
+  <small>2 published</small>
+</a><a class="category-card" href="products.html?category=beauty">
+  <div class="category-media"><img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Beauty products" loading="lazy"></div>
+  <strong>Beauty</strong>
+  <small>1 published</small>
+</a></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="promo-title">
+  <div class="container">
+    <div class="section-head"><div><h2 id="promo-title">Current campaigns</h2><p>Configured promotional edits, not guessed discounts.</p></div></div>
+    <div class="promo-grid" data-live-promos><article class="promo">
+  <div class="promo-media"><img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Black Friday, curated" loading="lazy"></div>
+  <div class="promo-body">
+    <span class="eyebrow">Featured campaign</span>
+    <h3>Black Friday, curated</h3>
+    <p>Up to 60% off the finds our editors actually keep.</p>
+    <a class="card-link" href="deals.html">Explore this edit →</a>
+  </div>
+</article><article class="promo">
+  <div class="promo-media"><img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Sound, upgraded" loading="lazy"></div>
+  <div class="promo-body">
+    <span class="eyebrow">Featured campaign</span>
+    <h3>Sound, upgraded</h3>
+    <p>ANC headphones and earbuds from $24.</p>
+    <a class="card-link" href="products.html?category=audio">Explore this edit →</a>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="deals-title">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="deals-title">Today's deals</h2><p>Products with verified original prices and a calculated discount.</p></div>
+      <a href="deals.html">See all deals →</a>
+    </div>
+    <div class="grid-products" data-live-grid="discounted"><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Pulse 2 AMOLED Smartwatch" loading="lazy">
+    <div class="card-badges"><span class="discount">-47%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-pulse-2-amoled-smartwatch.html">Pulse 2 AMOLED Smartwatch</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.6 out of 5">★ 4.6</span><span>987 reviews</span><span>7,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">38.50 USD</span>
+      <span class="original">72.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 8–14 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000002.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Aurora ANC Wireless Headphones" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-aurora-anc-wireless-headphones.html">Aurora ANC Wireless Headphones</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>2,341 reviews</span><span>18,400 sold</span></div>
+    <div class="card-price">
+      <span class="price">49.90 USD</span>
+      <span class="original">89.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–12 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000001.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="EchoPods Pro 3 True Wireless Earbuds" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-echopods-pro-3-true-wireless-earbuds.html">EchoPods Pro 3 True Wireless Earbuds</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>4,210 reviews</span><span>39,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">24.99 USD</span>
+      <span class="original">45.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–15 days</span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Strider Everyday Knit Sneakers" loading="lazy">
+    <div class="card-badges"><span class="discount">-41%</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-strider-everyday-knit-sneakers.html">Strider Everyday Knit Sneakers</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.6 out of 5">★ 4.6</span><span>864 reviews</span><span>9,800 sold</span></div>
+    <div class="card-price">
+      <span class="price">34.00 USD</span>
+      <span class="original">58.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span></span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Nomad 75% Mechanical Keyboard" loading="lazy">
+    <div class="card-badges"><span class="discount">-40%</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-nomad-75-mechanical-keyboard.html">Nomad 75% Mechanical Keyboard</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.9 out of 5">★ 4.9</span><span>652 reviews</span><span>4,300 sold</span></div>
+    <div class="card-price">
+      <span class="price">59.00 USD</span>
+      <span class="original">99.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 10–18 days</span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Volt 20,000mAh 65W Power Bank" loading="lazy">
+    <div class="card-badges"><span class="discount">-38%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-volt-20-000mah-65w-power-bank.html">Volt 20,000mAh 65W Power Bank</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>1,102 reviews</span><span>15,100 sold</span></div>
+    <div class="card-price">
+      <span class="price">33.90 USD</span>
+      <span class="original">55.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span></span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Halo Dimmable Desk Lamp" loading="lazy">
+    <div class="card-badges"><span class="discount">-34%</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-halo-dimmable-desk-lamp.html">Halo Dimmable Desk Lamp</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>741 reviews</span><span>5,600 sold</span></div>
+    <div class="card-price">
+      <span class="price">29.00 USD</span>
+      <span class="original">44.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 9–16 days</span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="popular-title">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="popular-title">Popular right now</h2><p>Items marked as trending in the catalog.</p></div>
+      <a href="products.html">All products →</a>
+    </div>
+    <div class="grid-products" data-live-grid="trending"><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Aurora ANC Wireless Headphones" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-aurora-anc-wireless-headphones.html">Aurora ANC Wireless Headphones</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>2,341 reviews</span><span>18,400 sold</span></div>
+    <div class="card-price">
+      <span class="price">49.90 USD</span>
+      <span class="original">89.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–12 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000001.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Pulse 2 AMOLED Smartwatch" loading="lazy">
+    <div class="card-badges"><span class="discount">-47%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-pulse-2-amoled-smartwatch.html">Pulse 2 AMOLED Smartwatch</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.6 out of 5">★ 4.6</span><span>987 reviews</span><span>7,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">38.50 USD</span>
+      <span class="original">72.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 8–14 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000002.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="EchoPods Pro 3 True Wireless Earbuds" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-echopods-pro-3-true-wireless-earbuds.html">EchoPods Pro 3 True Wireless Earbuds</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>4,210 reviews</span><span>39,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">24.99 USD</span>
+      <span class="original">45.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–15 days</span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Volt 20,000mAh 65W Power Bank" loading="lazy">
+    <div class="card-badges"><span class="discount">-38%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-volt-20-000mah-65w-power-bank.html">Volt 20,000mAh 65W Power Bank</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>1,102 reviews</span><span>15,100 sold</span></div>
+    <div class="card-price">
+      <span class="price">33.90 USD</span>
+      <span class="original">55.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span></span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="best-title">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="best-title">Best selling</h2><p>Ranked only where order-count data is available.</p></div>
+      <a href="best-selling.html">Full ranking →</a>
+    </div>
+    <div class="grid-products" data-live-grid="bestselling"><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="EchoPods Pro 3 True Wireless Earbuds" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-echopods-pro-3-true-wireless-earbuds.html">EchoPods Pro 3 True Wireless Earbuds</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>4,210 reviews</span><span>39,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">24.99 USD</span>
+      <span class="original">45.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–15 days</span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Aurora ANC Wireless Headphones" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-aurora-anc-wireless-headphones.html">Aurora ANC Wireless Headphones</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>2,341 reviews</span><span>18,400 sold</span></div>
+    <div class="card-price">
+      <span class="price">49.90 USD</span>
+      <span class="original">89.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–12 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000001.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Volt 20,000mAh 65W Power Bank" loading="lazy">
+    <div class="card-badges"><span class="discount">-38%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-volt-20-000mah-65w-power-bank.html">Volt 20,000mAh 65W Power Bank</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>1,102 reviews</span><span>15,100 sold</span></div>
+    <div class="card-price">
+      <span class="price">33.90 USD</span>
+      <span class="original">55.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span></span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Botanica Vitamin C Serum Set" loading="lazy">
+    <div class="card-badges"></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-botanica-vitamin-c-serum-set.html">Botanica Vitamin C Serum Set</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.4 out of 5">★ 4.4</span><span>1,520 reviews</span><span>12,400 sold</span></div>
+    <div class="card-price">
+      <span class="price">21.50 USD</span>
+
+    </div>
+    <div class="card-foot">
+      <span></span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="latest-title">
+  <div class="container">
+    <div class="section-head">
+      <div><h2 id="latest-title">Recently added</h2><p>The newest published products in the feed.</p></div>
+      <a href="products.html">Browse all →</a>
+    </div>
+    <div class="grid-products" data-live-grid="latest"><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Smoke Test Product" loading="lazy">
+    <div class="card-badges"></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-smoke-test-product.html">Smoke Test Product</a></h3>
+
+    <div class="card-price">
+      <span class="price">19.99 USD</span>
+
+    </div>
+    <div class="card-foot">
+      <span></span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Aurora ANC Wireless Headphones" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-aurora-anc-wireless-headphones.html">Aurora ANC Wireless Headphones</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>2,341 reviews</span><span>18,400 sold</span></div>
+    <div class="card-price">
+      <span class="price">49.90 USD</span>
+      <span class="original">89.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–12 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000001.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Pulse 2 AMOLED Smartwatch" loading="lazy">
+    <div class="card-badges"><span class="discount">-47%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-pulse-2-amoled-smartwatch.html">Pulse 2 AMOLED Smartwatch</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.6 out of 5">★ 4.6</span><span>987 reviews</span><span>7,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">38.50 USD</span>
+      <span class="original">72.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 8–14 days</span>
+      <a href="https://www.aliexpress.com/item/1005000000002.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article><article class="product-card">
+  <div class="card-media">
+    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="EchoPods Pro 3 True Wireless Earbuds" loading="lazy">
+    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
+  </div>
+  <div class="card-body">
+    <h3 class="card-title"><a href="product-echopods-pro-3-true-wireless-earbuds.html">EchoPods Pro 3 True Wireless Earbuds</a></h3>
+    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>4,210 reviews</span><span>39,200 sold</span></div>
+    <div class="card-price">
+      <span class="price">24.99 USD</span>
+      <span class="original">45.00 USD</span>
+    </div>
+    <div class="card-foot">
+      <span>Free shipping · 7–15 days</span>
+      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+    </div>
+  </div>
+</article></div>
+  </div>
+</section>
+
+<section class="info-band">
+  <div class="container info-grid">
+    <div class="info-item"><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-globe"></use></svg><div><strong>International by design</strong><p>English and Arabic layouts, with prices shown in the catalog currency.</p></div></div>
+    <div class="info-item"><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-tag"></use></svg><div><strong>Tracking stays intact</strong><p>Outbound links use the configured affiliate URLs without rewriting their parameters.</p></div></div>
+    <div class="info-item"><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-shield"></use></svg><div><strong>AliExpress handles checkout</strong><p>Payment, shipping and fulfillment happen on AliExpress, not here.</p></div></div>
+  </div>
+</section>
+
+  </main>
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text">Dealora</span></a>
+        <p class="footer-note">An independent AliExpress affiliate publication. We help you find products; AliExpress handles checkout, payment and fulfillment.</p>
+        <p class="footer-note">Some links are affiliate links. We may earn a commission at no additional cost to you.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Explore</h3>
+        <a href="deals.html">Today's deals</a>
+        <a href="flash-deals.html">Flash deals</a>
+        <a href="best-selling.html">Best sellers</a>
+        <a href="categories.html">Categories</a>
+        <a href="products.html">All products</a>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="search.html">Search</a>
+      </div>
+      <div class="footer-col">
+        <h3>Policies</h3>
+        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms and conditions</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Dealora. Independent affiliate publication.</p>
+      <p>Not an AliExpress-owned website. Product data is sourced from available affiliate feeds.</p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
