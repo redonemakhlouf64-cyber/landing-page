@@ -5,14 +5,109 @@ This is a local build-time fallback. After the Cloudflare content API is approve
 and deployed, assets/js/app.js can re-render the same sections live at runtime.
 """
 from pathlib import Path
+from urllib.parse import urlparse
 import html
 import json
+import math
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = Path.home() / "aliexpress-affiliate-platform" / ".data" / "db.json"
 SITE = ROOT / "site"
 BASE = "https://redonemakhlouf64-cyber.github.io/landing-page/"
-TODAY = "2026-11-28"
+ANNOUNCEMENT = "Independent affiliate publication — checkout happens on AliExpress."
+SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+
+
+def https_url(value, allowed_hosts=None):
+    """Return a trustworthy absolute HTTPS URL or an empty string."""
+    try:
+        parsed = urlparse(str(value or ""))
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme != "https" or not host or parsed.username or parsed.password:
+            return ""
+        if allowed_hosts and not any(host == h or host.endswith("." + h) for h in allowed_hosts):
+            return ""
+        if parsed.port and parsed.port != 443:
+            return ""
+    except (TypeError, ValueError):
+        return ""
+    return str(value).strip()
+
+
+def safe_slug(value):
+    slug = str(value or "")
+    return slug if SLUG_RE.fullmatch(slug) else ""
+
+
+def finite_number(value):
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return value if math.isfinite(value) else None
+
+
+def non_negative_integer(value):
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        return None
+    return value
+
+
+def safe_string(value):
+    return value if isinstance(value, str) else ""
+
+
+def safe_variants(value):
+    """Keep only structurally valid variant groups and option labels."""
+    if not isinstance(value, list):
+        return []
+    clean = []
+    for variant in value:
+        if not isinstance(variant, dict):
+            continue
+        name = safe_string(variant.get("name"))
+        options_raw = variant.get("options")
+        if not name or not isinstance(options_raw, list):
+            continue
+        options = []
+        for option in options_raw:
+            if not isinstance(option, dict) or not isinstance(option.get("label"), str) or not option["label"]:
+                continue
+            option_clean = {"label": option["label"]}
+            delta = finite_number(option.get("priceDelta"))
+            if delta is not None:
+                option_clean["priceDelta"] = delta
+            options.append(option_clean)
+        if options:
+            clean.append({"name": name, "options": options})
+    return clean
+
+
+def safe_internal_href(value):
+    """Map a known internal path to a local static page; reject everything else."""
+    raw = str(value or "").strip()
+    if not raw or raw.startswith("//") or re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", raw):
+        return ""
+    parsed = urlparse(raw)
+    if parsed.netloc or parsed.scheme or parsed.fragment in {"javascript"}:
+        return ""
+    path = parsed.path.rstrip("/") or "/"
+    mapping = {
+        "/": "index.html",
+        "/deals": "deals.html",
+        "/products": "products.html",
+        "/categories": "categories.html",
+        "/about": "about.html",
+        "/contact": "contact.html",
+        "/search": "search.html",
+    }
+    filename = mapping.get(path)
+    if not filename:
+        return ""
+    query = ("?" + parsed.query) if parsed.query and all(
+        re.fullmatch(r"[a-zA-Z0-9_-]+=[a-zA-Z0-9_%-]*", part) for part in parsed.query.split("&")
+    ) else ""
+    return filename + query
+
 
 SITE.mkdir(parents=True, exist_ok=True)
 (SITE / "assets" / "css").mkdir(parents=True, exist_ok=True)
@@ -23,12 +118,42 @@ DB = json.loads(DB_PATH.read_text(encoding="utf-8"))
 SETTINGS = DB.get("settings", {})
 SITE_NAME = SETTINGS.get("siteName") or "Dealora"
 TAGLINE = SETTINGS.get("tagline") or "Smarter finds, better prices"
-CATEGORIES = DB.get("categories", [])
+CATEGORIES = [
+    category
+    for category in DB.get("categories", [])
+    if not re.search(r"smoke|test", f"{category.get('slug', '')} {category.get('name', '')}", re.I)
+]
 LINKS = DB.get("links", [])
-BANNERS = [b for b in DB.get("banners", []) if b.get("active")]
-PRODUCTS = [p for p in DB.get("products", []) if p.get("status") == "published"]
+# Static pages must not publish local demo banners or invented campaign claims.
+BANNERS = []
+
+# A product is publishable on the public static site only when it carries an
+# official AliExpress source identity and a trustworthy HTTPS destination.
+# The local JSON seed contains editorial demo records without that provenance,
+# so it is deliberately excluded here instead of being presented as real data.
+def is_verified_product(product):
+    tags = [str(tag) for tag in product.get("tags", [])]
+    has_import_provenance = any(tag.startswith("import:") for tag in tags)
+    return bool(
+        product.get("status") == "published"
+        and product.get("sourceProductId")
+        and https_url(product.get("sourceUrl"), {"aliexpress.com"})
+        and https_url(product.get("affiliateUrl"), {"aliexpress.com"})
+        and has_import_provenance
+        and isinstance(product.get("price"), (int, float))
+        and not isinstance(product.get("price"), bool)
+        and math.isfinite(product.get("price"))
+        and product.get("price") > 0
+        and isinstance(product.get("currency"), str)
+        and len(product.get("currency")) == 3
+        and safe_slug(product.get("slug"))
+    )
+
+
+PRODUCTS = [p for p in DB.get("products", []) if is_verified_product(p)]
 
 CAT_BY_ID = {c.get("id"): c for c in CATEGORIES}
+DATA_STATUS = "verified_official_import" if PRODUCTS else "awaiting_official_import"
 
 
 def h(value):
@@ -51,10 +176,11 @@ def discount(product):
 
 
 def affiliate_url(product):
+    """Use only the validated source/affiliate URL; never invent a fallback."""
     for link in LINKS:
         if link.get("productId") == product.get("id") and link.get("url"):
-            return link["url"]
-    return product.get("affiliateUrl") or "https://www.aliexpress.com/"
+            return https_url(link["url"], {"aliexpress.com"})
+    return https_url(product.get("affiliateUrl"), {"aliexpress.com"})
 
 
 def category_slug(product):
@@ -63,29 +189,77 @@ def category_slug(product):
 
 
 def public_product(product):
+    """Publish only fields grounded in an official import.
+
+    Ratings, sales counts, shipping claims, store names and discounts are
+    excluded unless they are supplied as explicitly reviewed fields with valid
+    types and ranges. The local seed has no such provenance, so none of those
+    claims reach public pages.
+    """
+    reviewed_input = set(product.get("reviewedFields") or [])
+    reviewed = set()
+    price = finite_number(product.get("price"))
+
+    original = finite_number(product.get("originalPrice")) if "originalPrice" in reviewed_input else None
+    if original is not None and price is not None and original > price:
+        reviewed.add("originalPrice")
+
+    rating = finite_number(product.get("rating")) if "rating" in reviewed_input else None
+    if rating is not None and 0 <= rating <= 5:
+        reviewed.add("rating")
+
+    review_count = non_negative_integer(product.get("reviewCount")) if "reviewCount" in reviewed_input else None
+    if review_count is not None:
+        reviewed.add("reviewCount")
+
+    sold_count = non_negative_integer(product.get("soldCount")) if "soldCount" in reviewed_input else None
+    if sold_count is not None:
+        reviewed.add("soldCount")
+
+    shipping = safe_string(product.get("shipping")) if "shipping" in reviewed_input else ""
+    if "shipping" in reviewed_input:
+        reviewed.add("shipping")
+
+    store_name = safe_string(product.get("storeName")) if "storeName" in reviewed_input else ""
+    if "storeName" in reviewed_input:
+        reviewed.add("storeName")
+
+    variants = safe_variants(product.get("variants")) if "variants" in reviewed_input else []
+    if variants:
+        reviewed.add("variants")
+
+    images = []
+    for url in product.get("images", [])[:4]:
+        clean = https_url(url)
+        if clean:
+            images.append(clean)
+
     return {
         "id": product.get("id"),
-        "slug": product.get("slug"),
-        "title": product.get("title"),
-        "shortDescription": product.get("shortDescription"),
-        "description": product.get("description"),
-        "price": product.get("price"),
-        "originalPrice": product.get("originalPrice"),
-        "discount": discount(product),
+        "slug": safe_slug(product.get("slug")),
+        "title": safe_string(product.get("title")),
+        "shortDescription": safe_string(product.get("shortDescription")),
+        "description": safe_string(product.get("description")),
+        "price": price,
+        "originalPrice": original if "originalPrice" in reviewed else None,
+        "discount": discount({"price": price, "originalPrice": original}) if "originalPrice" in reviewed and price else 0,
         "currency": product.get("currency"),
         "categoryId": product.get("categoryId"),
         "categorySlug": category_slug(product),
-        "images": product.get("images", [])[:4],
-        "rating": product.get("rating"),
-        "reviewCount": product.get("reviewCount"),
-        "soldCount": product.get("soldCount"),
-        "shipping": product.get("shipping"),
-        "storeName": product.get("storeName"),
-        "tags": product.get("tags", []),
-        "variants": product.get("variants", []),
+        "images": images,
+        "rating": rating if "rating" in reviewed else None,
+        "reviewCount": review_count if "reviewCount" in reviewed else None,
+        "soldCount": sold_count if "soldCount" in reviewed else None,
+        "shipping": shipping if "shipping" in reviewed else "",
+        "storeName": store_name if "storeName" in reviewed else "",
+        "tags": [str(tag) for tag in product.get("tags", []) if not str(tag).startswith("import:")],
+        "variants": variants if "variants" in reviewed else [],
+        "reviewedFields": sorted(reviewed),
         "featured": bool(product.get("featured")),
         "trending": bool(product.get("trending")),
         "affiliateUrl": affiliate_url(product),
+        "sourceUrl": https_url(product.get("sourceUrl"), {"aliexpress.com"}),
+        "sourceProductId": product.get("sourceProductId"),
         "createdAt": product.get("createdAt"),
     }
 
@@ -114,39 +288,39 @@ def icon(name, cls=""):
 
 def header(active=""):
     nav_items = [
-        ("index.html", "Home", "home"),
-        ("deals.html", "Deals", "deals"),
-        ("categories.html", "Categories", "categories"),
-        ("best-selling.html", "Best sellers", "bestselling"),
-        ("about.html", "About", "about"),
+        ("index.html", "Home", "navHome"),
+        ("deals.html", "Deals", "navDeals"),
+        ("categories.html", "Categories", "navCategories"),
+        ("best-selling.html", "Best sellers", "navBestselling"),
+        ("about.html", "About", "navAbout"),
     ]
     nav = "".join(
-        f'<a href="{href}"' + (' aria-current="page"' if active == key else "") + f'>{label}</a>'
+        f'<a href="{href}" data-i18n="{key}"' + (' aria-current="page"' if active == key else "") + f'>{label}</a>'
         for href, label, key in nav_items
     )
     mobile = "".join(
-        f'<a href="{href}"' + (' aria-current="page"' if active == key else "") + f'>{label}</a>'
+        f'<a href="{href}" data-i18n="{key}"' + (' aria-current="page"' if active == key else "") + f'>{label}</a>'
         for href, label, key in nav_items
     )
     return f"""{sprite()}
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="announcement">{h(SETTINGS.get('announcement') or 'Curated AliExpress finds, edited for real life.')}</div>
+<a class="skip-link" href="#main" data-i18n="skipContent">Skip to content</a>
+<div class="announcement" data-i18n="announcement">{h(ANNOUNCEMENT)}</div>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="{h(SITE_NAME)} home">
+    <a class="brand" href="index.html" aria-label="{h(SITE_NAME)} home" data-i18n="brandName">
       <span class="brand-mark" aria-hidden="true">D</span>
       <span class="brand-text">{h(SITE_NAME)}</span>
     </a>
     <nav class="nav" aria-label="Primary navigation">{nav}</nav>
     <form class="header-search" data-search-form role="search">
-      <label for="header-q" class="sr-only" hidden>Search products</label>
+      <label for="header-q" class="sr-only" data-i18n="searchLabel">Search products</label>
       {icon('search')}
       <input id="header-q" type="search" name="q" placeholder="Search products" data-i18n="search" aria-label="Search products">
       <button type="submit" hidden>Search</button>
     </form>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-lang-toggle aria-label="التبديل إلى العربية">ع</button>
-      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">{icon('menu')}</button>
+      <button class="icon-btn" type="button" data-lang-toggle aria-label="Switch language">ع</button>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" data-i18n="openMenu" aria-label="Open menu">{icon('menu')}</button>
     </div>
   </div>
   <div class="mobile-panel" id="mobile-menu" data-mobile-panel hidden>
@@ -156,9 +330,9 @@ def header(active=""):
         <button type="submit" hidden>Search</button>
       </form>
       {mobile}
-      <a href="affiliate-disclosure.html">Affiliate disclosure</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="affiliate-disclosure.html" data-i18n="footerAffiliateDisclosure">Affiliate disclosure</a>
+      <a href="privacy.html" data-i18n="footerPrivacyPolicy">Privacy</a>
+      <a href="terms.html" data-i18n="footerTerms">Terms</a>
     </div>
   </div>
 </header>"""
@@ -169,41 +343,41 @@ def footer():
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text">Dealora</span></a>
-        <p class="footer-note">An independent AliExpress affiliate publication. We help you find products; AliExpress handles checkout, payment and fulfillment.</p>
-        <p class="footer-note">Some links are affiliate links. We may earn a commission at no additional cost to you.</p>
+        <a class="brand" href="index.html" data-i18n="brandName"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text">Dealora</span></a>
+        <p class="footer-note" data-i18n="footerNote">An independent AliExpress affiliate publication. We help you find products; AliExpress handles checkout, payment and fulfillment.</p>
+        <p class="footer-note" data-i18n="footerAffiliateNote">Some links are affiliate links. We may earn a commission at no additional cost to you.</p>
       </div>
       <div class="footer-col">
-        <h3>Explore</h3>
-        <a href="deals.html">Today's deals</a>
-        <a href="flash-deals.html">Flash deals</a>
-        <a href="best-selling.html">Best sellers</a>
-        <a href="categories.html">Categories</a>
-        <a href="products.html">All products</a>
+        <h3 data-i18n="footerExplore">Explore</h3>
+        <a href="deals.html" data-i18n="footerTodaysDeals">Today's deals</a>
+        <a href="flash-deals.html" data-i18n="footerFlashDeals">Flash deals</a>
+        <a href="best-selling.html" data-i18n="footerBestselling">Best sellers</a>
+        <a href="categories.html" data-i18n="footerCategories">Categories</a>
+        <a href="products.html" data-i18n="footerAllProducts">All products</a>
       </div>
       <div class="footer-col">
-        <h3>Company</h3>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="search.html">Search</a>
+        <h3 data-i18n="footerCompany">Company</h3>
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+        <a href="search.html" data-i18n="footerSearch">Search</a>
       </div>
       <div class="footer-col">
-        <h3>Policies</h3>
-        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="terms.html">Terms and conditions</a>
+        <h3 data-i18n="footerPolicies">Policies</h3>
+        <a href="affiliate-disclosure.html" data-i18n="footerAffiliateDisclosure">Affiliate disclosure</a>
+        <a href="privacy.html" data-i18n="footerPrivacyPolicy">Privacy policy</a>
+        <a href="terms.html" data-i18n="footerTerms">Terms and conditions</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Dealora. Independent affiliate publication.</p>
-      <p>Not an AliExpress-owned website. Product data is sourced from available affiliate feeds.</p>
+      <p data-i18n="footerCopyright">© 2026 Dealora. Independent affiliate publication.</p>
+      <p data-i18n="footerNotAliExpress">Not an AliExpress-owned website. Product data is sourced from available affiliate feeds.</p>
     </div>
   </div>
 </footer>"""
 
 
 def crumbs(items):
-    links = ['<a href="index.html">Home</a>']
+    links = ['<a href="index.html" data-i18n="breadcrumbHome">Home</a>']
     for label, href in items:
         if href:
             links.append(f'<a href="{h(href)}">{h(label)}</a>')
@@ -219,14 +393,14 @@ def product_card(product):
     if d:
         badges += f'<span class="discount">-{d}%</span>'
     if product["trending"]:
-        badges += '<span class="discount">Trending</span>'
+        badges += '<span class="discount" data-i18n="badgeTrending">Trending</span>'
     meta = []
     if product["rating"]:
         meta.append(f'<span aria-label="Rating {h(product["rating"])} out of 5">★ {h(product["rating"])}</span>')
     if product["reviewCount"]:
-        meta.append(f'<span>{h(format(product["reviewCount"], ","))} reviews</span>')
+        meta.append(f'<span data-i18n="metaReviews">{h(format(product["reviewCount"], ","))} reviews</span>')
     if product["soldCount"]:
-        meta.append(f'<span>{h(format(product["soldCount"], ","))} sold</span>')
+        meta.append(f'<span data-i18n="metaSold">{h(format(product["soldCount"], ","))} sold</span>')
     href = h(product["affiliateUrl"])
     return f"""<article class="product-card">
   <div class="card-media">
@@ -242,7 +416,7 @@ def product_card(product):
     </div>
     <div class="card-foot">
       <span>{h(product['shipping'] or '')}</span>
-      <a href="{href}" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
+      <a href="{href}" rel="nofollow noopener sponsored" target="_blank" data-i18n="ctaViewDeal">View deal →</a>
     </div>
   </div>
 </article>"""
@@ -250,19 +424,21 @@ def product_card(product):
 
 def grid(products, empty="No published products are available for this section yet.", key="all"):
     if not products:
-        return f'<div data-live-grid="{h(key)}"><p class="notice">{h(empty)}</p></div>'
+        return f'<div data-live-grid="{h(key)}"><p class="notice" data-i18n="sectionEmpty">{h(empty)}</p></div>'
     return f'<div class="grid-products" data-live-grid="{h(key)}">' + "".join(product_card(p) for p in products) + "</div>"
 
 
 def promo(banner):
-    href = banner.get("href", "/deals").replace("/products", "products.html").replace("/deals", "deals.html")
+    href = safe_internal_href(banner.get("href"))
+    if not href:
+        return ""
     return f"""<article class="promo">
   <div class="promo-media"><img src="{h(banner.get('image'))}" alt="{h(banner.get('title'))}" loading="lazy"></div>
   <div class="promo-body">
-    <span class="eyebrow">Featured campaign</span>
+    <span class="eyebrow" data-i18n="promoEyebrow">Featured campaign</span>
     <h3>{h(banner.get('title'))}</h3>
     <p>{h(banner.get('subtitle'))}</p>
-    <a class="card-link" href="{h(href)}">Explore this edit →</a>
+    <a class="card-link" href="{h(href)}" data-i18n="ctaExploreEdit">Explore this edit →</a>
   </div>
 </article>"""
 
@@ -287,14 +463,15 @@ def breadcrumb_schema(items):
     return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": elems}
 
 
-def layout(filename, title, description, body, *, active="", canonical="index.html", structured=None, noindex=False):
+def layout(filename, title, description, body, *, active="", canonical="index.html", structured=None, noindex=False, lang="en"):
     canonical_url = BASE if filename == "index.html" else BASE + canonical
+    dir_attr = "rtl" if lang == "ar" else "ltr"
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     schemas = [website_schema()]
     if structured:
         schemas.extend(structured)
     head = f"""<!doctype html>
-<html lang="en" dir="ltr">
+<html lang="{lang}" dir="{dir_attr}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -348,6 +525,12 @@ latest = sorted(PUB_PRODUCTS, key=lambda p: p["createdAt"] or "", reverse=True)[
 trending = [p for p in PUB_PRODUCTS if p["trending"]][:4]
 bestselling = sorted([p for p in PUB_PRODUCTS if p["soldCount"]], key=lambda p: p["soldCount"], reverse=True)[:4]
 discounted = sorted([p for p in PUB_PRODUCTS if discount(p) > 0], key=lambda p: discount(p), reverse=True)[:8]
+campaigns_section = ""
+if BANNERS:
+    campaigns_section = """<section class="section" aria-labelledby="promo-title">
+  <div class="container">
+    <div class="section-head"><div><h2 id="promo-title">Current campaigns</h2><p>Configured promotional edits, not guessed discounts.</p></div></div>
+    <div class="promo-grid" data-live-promos>""" + "".join(promo(b) for b in BANNERS) + "</div>\n  </div>\n</section>"
 
 if featured:
     hero_visual = f"""<aside class="hero-card" aria-label="Featured product">
@@ -375,18 +558,28 @@ for cat in CATEGORIES:
   <small>{count} published</small>
 </a>""")
 
+home_lede = (
+    "This static site publishes catalogue data imported from the official AliExpress "
+    "integration. Checkout happens on AliExpress."
+    if DATA_STATUS == "verified_official_import" and PUB_PRODUCTS
+    else "This static site publishes only catalogue data imported from the official "
+    "AliExpress integration. No verified products are published yet; the catalogue and "
+    "deal sections will stay empty rather than show invented offers. Checkout happens "
+    "on AliExpress."
+)
+
 home_body = f"""<section class="hero">
   <div class="container hero-grid">
     <div>
       <span class="eyebrow">{h(TAGLINE)}</span>
       <h1>AliExpress finds, <em>edited for real life.</em></h1>
-      <p class="lede">Browse a tighter, better-organised selection of products and deals. Prices, images and ratings come from the available affiliate data — never invented. Checkout happens on AliExpress.</p>
+      <p class="lede">{h(home_lede)}</p>
       <div class="actions">
         <a class="btn btn-primary" href="deals.html">Shop today's deals</a>
         <a class="btn btn-secondary" href="categories.html">Browse categories</a>
       </div>
       <div class="trust-row">
-        <span>{icon('check')} Verified data fields only</span>
+        <span>{icon('check')} {'Verified data fields only' if DATA_STATUS == 'verified_official_import' else 'Catalogue awaiting official import'}</span>
         <span>{icon('shield')} Clear affiliate disclosure</span>
         <span>{icon('globe')} International shopping</span>
       </div>
@@ -405,12 +598,7 @@ home_body = f"""<section class="hero">
   </div>
 </section>
 
-<section class="section" aria-labelledby="promo-title">
-  <div class="container">
-    <div class="section-head"><div><h2 id="promo-title">Current campaigns</h2><p>Configured promotional edits, not guessed discounts.</p></div></div>
-    <div class="promo-grid" data-live-promos>{''.join(promo(b) for b in BANNERS)}</div>
-  </div>
-</section>
+{campaigns_section}
 
 <section class="section" aria-labelledby="deals-title">
   <div class="container">
@@ -493,7 +681,7 @@ layout(
     "best-selling.html",
     "Best-selling products — " + SITE_NAME,
     "Best sellers ranked by available order-count data only.",
-    page_hero("Best-selling products", "This ranking uses the sold-count field supplied by the catalog. Products without a reliable order count are excluded.", [("Best sellers", "")])
+    page_hero("Best-selling products", "A ranking is shown only when reliable order-count data is available from an official import. No ranking is published yet.", [("Best sellers", "")])
     + '<section class="section"><div class="container">' + grid(best, "Reliable sales-count data is not available yet.", "bestselling") + "</div></section>",
     active="bestselling",
     canonical="best-selling.html",
@@ -527,7 +715,7 @@ category_options = "".join(f'<option value="{h(c.get("slug"))}">{h(c.get("name")
 products_body = page_hero("All products", "Every currently published product in the catalog.", [("Products", "")])
 products_body += f"""<section class="section"><div class="container">
   <form class="filters" id="catalog-filters" role="search">
-    <label class="sr-only" for="catalog-q" hidden>Filter products</label>
+    <label class="sr-only" for="catalog-q">Filter products</label>
     <input id="catalog-q" type="search" data-catalog-q placeholder="Filter by title or tag">
     <select data-catalog-category aria-label="Filter by category"><option value="">All categories</option>{category_options}</select>
   </form>
@@ -627,6 +815,20 @@ for product in PUB_PRODUCTS:
     )
 
 
+# Statically generated product files from the earlier demo catalogue must not
+# keep serving invented product data. Keep the URLs as honest unavailable pages.
+expected_product_files = {f"product-{p['slug']}.html" for p in PUB_PRODUCTS}
+for stale_file in sorted(SITE.glob("product-*.html")):
+    if stale_file.name in expected_product_files:
+        continue
+    unavailable_body = page_hero("Product unavailable", "This page is no longer backed by verified official affiliate data.", [("Products", "products.html"), ("Unavailable", "")])
+    unavailable_body += """<section class="section"><div class="container prose">
+  <p class="notice">The earlier sample product data on this page was not sourced from the official AliExpress integration and has been removed. No price, rating, review count, sales count, shipping promise or affiliate URL is published here.</p>
+  <p><a class="btn btn-primary" href="products.html">Browse the current catalogue</a></p>
+</div></section>"""
+    layout(stale_file.name, "Product unavailable — " + SITE_NAME, "This product is not available because no verified official catalogue data is published.", unavailable_body, canonical=stale_file.name, noindex=True)
+
+
 # --------------------------- search ---------------------------
 search_body = page_hero("Search", "Search the published catalog by title, tag or description.", [("Search", "")])
 search_body += """<section class="section"><div class="container">
@@ -650,7 +852,7 @@ about_body += """<section class="section"><div class="container prose">
   <h2>How we make money</h2>
   <p>Some links are affiliate links. If you make a purchase through them, we may receive a commission at no additional cost to you. Prices and availability are controlled by AliExpress sellers and can change.</p>
   <h2>Data accuracy</h2>
-  <p>We show product fields only when they are present in the catalog. We do not invent prices, discounts, ratings, review counts, sales counts or shipping promises.</p>
+  <p>We show product fields only when they are present in a verified official import. We do not invent prices, discounts, ratings, review counts, sales counts or shipping promises. When no verified catalogue has been published, product sections remain empty.</p>
 </div></section>"""
 layout("about.html", "About — " + SITE_NAME, "Learn how this independent AliExpress affiliate publication works.", about_body, active="about", canonical="about.html", structured=[breadcrumb_schema([("About", "about.html")])])
 
@@ -709,6 +911,8 @@ public_catalog = {
     "siteName": SITE_NAME,
     "tagline": TAGLINE,
     "currency": SETTINGS.get("currency") or "USD",
+    "dataStatus": DATA_STATUS,
+    "publishedProductCount": len(PUB_PRODUCTS),
     "categories": [
         {"id": c.get("id"), "name": c.get("name"), "slug": c.get("slug"), "description": c.get("description"), "image": c.get("image")}
         for c in CATEGORIES
@@ -732,7 +936,7 @@ pages = [
 ]
 pages += [(f"product-{p['slug']}.html", "0.6") for p in PUB_PRODUCTS]
 urls = "".join(
-    f'  <url><loc>{BASE}{path}</loc><lastmod>{TODAY}</lastmod><priority>{priority}</priority></url>\n'
+    f'  <url><loc>{BASE}{path}</loc><priority>{priority}</priority></url>\n'
     for path, priority in pages
 )
 (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + "</urlset>\n", encoding="utf-8")

@@ -182,3 +182,9 @@ button, input, select { font: inherit; }
 .card-title a { text-decoration: none; }
 .card-title a:hover { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+html[dir="rtl"] {
+  /* Layout mirroring is handled by logical properties (inset-inline-*, margin-inline-*,
+     padding-inline-*, border-inline-*) used throughout this stylesheet. Directional
+     arrows in link text ("→") keep their "proceed to" meaning across languages. */
+}

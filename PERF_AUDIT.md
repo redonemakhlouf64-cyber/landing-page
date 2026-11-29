@@ -10,22 +10,22 @@
 
 | Asset | Raw | Gzip |
 | --- | ---: | ---: |
-| `index.html` | 32,709 B | 4,987 B |
+| `index.html` | 13,087 B | 3,487 B |
 | `assets/css/style.css` | 14,927 B | 3,393 B |
-| `assets/js/app.js` | 12,283 B | 3,597 B |
-| `data/catalog.json` | 15,654 B | 3,592 B |
+| `assets/js/app.js` | 21,335 B | 5,690 B |
+| `data/catalog.json` | 1,949 B | 743 B |
 
-Total first-party critical path is roughly 12 KB gzipped. JavaScript is loaded with `defer`; there is no framework, bundler, Tailwind CDN, or client-side hydration framework.
+Total first-party critical path is roughly 13 KB gzipped. JavaScript is loaded with `defer`; there is no framework, bundler, Tailwind CDN, or client-side hydration framework. Sizes were remeasured after the stricter provenance, link-safety, numeric-field and live-sync sanitisation gates.
 
 ## Findings
 
 1. **Render-blocking CSS is small and necessary** — 3.4 KB gzip. No action.
-2. **Hero image is the likely LCP element.** Added `fetchpriority="high"` and `decoding="async"`; its container uses a fixed aspect ratio to prevent CLS.
+2. **Hero copy is now the likely LCP element.** With no verified products, the homepage renders no featured image. When a verified import is published, the hero image uses `fetchpriority="high"` and `decoding="async"` inside a fixed-aspect container to prevent CLS.
 3. **Below-fold images are `loading="lazy"`** and come from the configured catalog. They are not dimensioned individually, but each sits in an aspect-ratio container, so layout shift is contained.
 4. **Fonts load from Google Fonts with `display=swap` and preconnects.** This is a third-party dependency; self-hosting is a follow-up once media handling is approved.
-5. **External origins in use:** `fonts.googleapis.com`, `fonts.gstatic.com`, `images.unsplash.com`, `www.aliexpress.com`. No unnecessary preconnect was added.
+5. **External origins in use:** `fonts.googleapis.com`, `fonts.gstatic.com`, and `images.unsplash.com`. `www.aliexpress.com` is allowlisted for future verified live products but is not loaded by the current generated pages. No unnecessary preconnect was added.
 6. **Local preview sends no cache headers.** GitHub Pages will supply its own; the future Worker should send `Cache-Control: public, max-age=60` for `/content`.
-7. **No fake or oversized hero visual.** The hero uses a real catalog image at `w=1000`, already compressed by the image host.
+7. **No fake or oversized hero visual.** The current homepage has no product image; future images must come from verified imports and are limited to four per product.
 
 ## Static checks passed
 
@@ -33,7 +33,8 @@ Total first-party critical path is roughly 12 KB gzipped. JavaScript is loaded w
 - All internal relative links resolve.
 - No fabricated stats text found.
 - Reduced-motion rule present; focus-visible rings present.
-- Search and 404 are `noindex,follow`.
+- Search, 404, and retired product pages are `noindex,follow`.
+- `scripts/validate-landing.py` PASS after regeneration.
 
 ## Not verified without a browser trace
 

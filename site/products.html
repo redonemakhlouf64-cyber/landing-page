@@ -33,24 +33,24 @@
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v6c0 4.6 3 8.2 7 9 4-.8 7-4.4 7-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12V4h8l9 9-8 8z"/><circle cx="8" cy="8" r="1.5"/></symbol>
 </svg>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="announcement">Free shipping on selected items</div>
+<a class="skip-link" href="#main" data-i18n="skipContent">Skip to content</a>
+<div class="announcement" data-i18n="announcement">Independent affiliate publication — checkout happens on AliExpress.</div>
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Dealora home">
+    <a class="brand" href="index.html" aria-label="Dealora home" data-i18n="brandName">
       <span class="brand-mark" aria-hidden="true">D</span>
       <span class="brand-text">Dealora</span>
     </a>
-    <nav class="nav" aria-label="Primary navigation"><a href="index.html">Home</a><a href="deals.html">Deals</a><a href="categories.html">Categories</a><a href="best-selling.html">Best sellers</a><a href="about.html">About</a></nav>
+    <nav class="nav" aria-label="Primary navigation"><a href="index.html" data-i18n="navHome">Home</a><a href="deals.html" data-i18n="navDeals">Deals</a><a href="categories.html" data-i18n="navCategories">Categories</a><a href="best-selling.html" data-i18n="navBestselling">Best sellers</a><a href="about.html" data-i18n="navAbout">About</a></nav>
     <form class="header-search" data-search-form role="search">
-      <label for="header-q" class="sr-only" hidden>Search products</label>
+      <label for="header-q" class="sr-only" data-i18n="searchLabel">Search products</label>
       <svg class="" width="18" height="18" aria-hidden="true"><use href="#i-search"></use></svg>
       <input id="header-q" type="search" name="q" placeholder="Search products" data-i18n="search" aria-label="Search products">
       <button type="submit" hidden>Search</button>
     </form>
     <div class="header-actions">
-      <button class="icon-btn" type="button" data-lang-toggle aria-label="التبديل إلى العربية">ع</button>
-      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu"><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-menu"></use></svg></button>
+      <button class="icon-btn" type="button" data-lang-toggle aria-label="Switch language">ع</button>
+      <button class="menu-btn" type="button" data-menu-btn aria-expanded="false" aria-controls="mobile-menu" data-i18n="openMenu" aria-label="Open menu"><svg class="" width="18" height="18" aria-hidden="true"><use href="#i-menu"></use></svg></button>
     </div>
   </div>
   <div class="mobile-panel" id="mobile-menu" data-mobile-panel hidden>
@@ -59,198 +59,28 @@
         <input class="mobile-search" type="search" name="q" placeholder="Search products" aria-label="Search products" data-i18n="search">
         <button type="submit" hidden>Search</button>
       </form>
-      <a href="index.html">Home</a><a href="deals.html">Deals</a><a href="categories.html">Categories</a><a href="best-selling.html">Best sellers</a><a href="about.html">About</a>
-      <a href="affiliate-disclosure.html">Affiliate disclosure</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="index.html" data-i18n="navHome">Home</a><a href="deals.html" data-i18n="navDeals">Deals</a><a href="categories.html" data-i18n="navCategories">Categories</a><a href="best-selling.html" data-i18n="navBestselling">Best sellers</a><a href="about.html" data-i18n="navAbout">About</a>
+      <a href="affiliate-disclosure.html" data-i18n="footerAffiliateDisclosure">Affiliate disclosure</a>
+      <a href="privacy.html" data-i18n="footerPrivacyPolicy">Privacy</a>
+      <a href="terms.html" data-i18n="footerTerms">Terms</a>
     </div>
   </div>
 </header>
   <main id="main">
 <section class="page-hero">
   <div class="container">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html" data-i18n="breadcrumbHome">Home</a><span aria-hidden="true">/</span><span aria-current="page">Products</span></nav>
     <h1>All products</h1>
     <p class="lede">Every currently published product in the catalog.</p>
   </div>
 </section><section class="section"><div class="container">
   <form class="filters" id="catalog-filters" role="search">
-    <label class="sr-only" for="catalog-q" hidden>Filter products</label>
+    <label class="sr-only" for="catalog-q">Filter products</label>
     <input id="catalog-q" type="search" data-catalog-q placeholder="Filter by title or tag">
     <select data-catalog-category aria-label="Filter by category"><option value="">All categories</option><option value="audio">Audio</option><option value="watches">Watches</option><option value="phones-accessories">Phones &amp; Accessories</option><option value="computers">Computers</option><option value="home-kitchen">Home &amp; Kitchen</option><option value="beauty">Beauty</option></select>
   </form>
-  <p class="result-count" data-result-count>10 results</p>
-  <div data-catalog-grid><div class="grid-products" data-live-grid="all"><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Aurora ANC Wireless Headphones" loading="lazy">
-    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-aurora-anc-wireless-headphones.html">Aurora ANC Wireless Headphones</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>2,341 reviews</span><span>18,400 sold</span></div>
-    <div class="card-price">
-      <span class="price">49.90 USD</span>
-      <span class="original">89.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span>Free shipping · 7–12 days</span>
-      <a href="https://www.aliexpress.com/item/1005000000001.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Pulse 2 AMOLED Smartwatch" loading="lazy">
-    <div class="card-badges"><span class="discount">-47%</span><span class="discount">Trending</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-pulse-2-amoled-smartwatch.html">Pulse 2 AMOLED Smartwatch</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.6 out of 5">★ 4.6</span><span>987 reviews</span><span>7,200 sold</span></div>
-    <div class="card-price">
-      <span class="price">38.50 USD</span>
-      <span class="original">72.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span>Free shipping · 8–14 days</span>
-      <a href="https://www.aliexpress.com/item/1005000000002.html" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="EchoPods Pro 3 True Wireless Earbuds" loading="lazy">
-    <div class="card-badges"><span class="discount">-44%</span><span class="discount">Trending</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-echopods-pro-3-true-wireless-earbuds.html">EchoPods Pro 3 True Wireless Earbuds</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>4,210 reviews</span><span>39,200 sold</span></div>
-    <div class="card-price">
-      <span class="price">24.99 USD</span>
-      <span class="original">45.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span>Free shipping · 7–15 days</span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Nomad 75% Mechanical Keyboard" loading="lazy">
-    <div class="card-badges"><span class="discount">-40%</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-nomad-75-mechanical-keyboard.html">Nomad 75% Mechanical Keyboard</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.9 out of 5">★ 4.9</span><span>652 reviews</span><span>4,300 sold</span></div>
-    <div class="card-price">
-      <span class="price">59.00 USD</span>
-      <span class="original">99.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span>Free shipping · 10–18 days</span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Vela Polarized Acetate Sunglasses" loading="lazy">
-    <div class="card-badges"></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-vela-polarized-acetate-sunglasses.html">Vela Polarized Acetate Sunglasses</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.5 out of 5">★ 4.5</span><span>318 reviews</span><span>1,900 sold</span></div>
-    <div class="card-price">
-      <span class="price">18.90 USD</span>
-
-    </div>
-    <div class="card-foot">
-      <span></span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Halo Dimmable Desk Lamp" loading="lazy">
-    <div class="card-badges"><span class="discount">-34%</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-halo-dimmable-desk-lamp.html">Halo Dimmable Desk Lamp</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.7 out of 5">★ 4.7</span><span>741 reviews</span><span>5,600 sold</span></div>
-    <div class="card-price">
-      <span class="price">29.00 USD</span>
-      <span class="original">44.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span>Free shipping · 9–16 days</span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Botanica Vitamin C Serum Set" loading="lazy">
-    <div class="card-badges"></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-botanica-vitamin-c-serum-set.html">Botanica Vitamin C Serum Set</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.4 out of 5">★ 4.4</span><span>1,520 reviews</span><span>12,400 sold</span></div>
-    <div class="card-price">
-      <span class="price">21.50 USD</span>
-
-    </div>
-    <div class="card-foot">
-      <span></span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Strider Everyday Knit Sneakers" loading="lazy">
-    <div class="card-badges"><span class="discount">-41%</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-strider-everyday-knit-sneakers.html">Strider Everyday Knit Sneakers</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.6 out of 5">★ 4.6</span><span>864 reviews</span><span>9,800 sold</span></div>
-    <div class="card-price">
-      <span class="price">34.00 USD</span>
-      <span class="original">58.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span></span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&amp;fit=crop&amp;w=1000&amp;q=80" alt="Volt 20,000mAh 65W Power Bank" loading="lazy">
-    <div class="card-badges"><span class="discount">-38%</span><span class="discount">Trending</span></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-volt-20-000mah-65w-power-bank.html">Volt 20,000mAh 65W Power Bank</a></h3>
-    <div class="meta-row"><span aria-label="Rating 4.8 out of 5">★ 4.8</span><span>1,102 reviews</span><span>15,100 sold</span></div>
-    <div class="card-price">
-      <span class="price">33.90 USD</span>
-      <span class="original">55.00 USD</span>
-    </div>
-    <div class="card-foot">
-      <span></span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article><article class="product-card">
-  <div class="card-media">
-    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&amp;fit=crop&amp;w=800&amp;q=80" alt="Smoke Test Product" loading="lazy">
-    <div class="card-badges"></div>
-  </div>
-  <div class="card-body">
-    <h3 class="card-title"><a href="product-smoke-test-product.html">Smoke Test Product</a></h3>
-
-    <div class="card-price">
-      <span class="price">19.99 USD</span>
-
-    </div>
-    <div class="card-foot">
-      <span></span>
-      <a href="https://www.aliexpress.com/" rel="nofollow noopener sponsored" target="_blank">View deal →</a>
-    </div>
-  </div>
-</article></div></div>
+  <p class="result-count" data-result-count>0 results</p>
+  <div data-catalog-grid><div data-live-grid="all"><p class="notice" data-i18n="sectionEmpty">No published products are available for this section yet.</p></div></div>
   <noscript><p class="notice">JavaScript is disabled; the full product list above is still available.</p></noscript>
 </div></section>
   </main>
@@ -258,34 +88,34 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text">Dealora</span></a>
-        <p class="footer-note">An independent AliExpress affiliate publication. We help you find products; AliExpress handles checkout, payment and fulfillment.</p>
-        <p class="footer-note">Some links are affiliate links. We may earn a commission at no additional cost to you.</p>
+        <a class="brand" href="index.html" data-i18n="brandName"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text">Dealora</span></a>
+        <p class="footer-note" data-i18n="footerNote">An independent AliExpress affiliate publication. We help you find products; AliExpress handles checkout, payment and fulfillment.</p>
+        <p class="footer-note" data-i18n="footerAffiliateNote">Some links are affiliate links. We may earn a commission at no additional cost to you.</p>
       </div>
       <div class="footer-col">
-        <h3>Explore</h3>
-        <a href="deals.html">Today's deals</a>
-        <a href="flash-deals.html">Flash deals</a>
-        <a href="best-selling.html">Best sellers</a>
-        <a href="categories.html">Categories</a>
-        <a href="products.html">All products</a>
+        <h3 data-i18n="footerExplore">Explore</h3>
+        <a href="deals.html" data-i18n="footerTodaysDeals">Today's deals</a>
+        <a href="flash-deals.html" data-i18n="footerFlashDeals">Flash deals</a>
+        <a href="best-selling.html" data-i18n="footerBestselling">Best sellers</a>
+        <a href="categories.html" data-i18n="footerCategories">Categories</a>
+        <a href="products.html" data-i18n="footerAllProducts">All products</a>
       </div>
       <div class="footer-col">
-        <h3>Company</h3>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
-        <a href="search.html">Search</a>
+        <h3 data-i18n="footerCompany">Company</h3>
+        <a href="about.html" data-i18n="navAbout">About</a>
+        <a href="contact.html" data-i18n="navContact">Contact</a>
+        <a href="search.html" data-i18n="footerSearch">Search</a>
       </div>
       <div class="footer-col">
-        <h3>Policies</h3>
-        <a href="affiliate-disclosure.html">Affiliate disclosure</a>
-        <a href="privacy.html">Privacy policy</a>
-        <a href="terms.html">Terms and conditions</a>
+        <h3 data-i18n="footerPolicies">Policies</h3>
+        <a href="affiliate-disclosure.html" data-i18n="footerAffiliateDisclosure">Affiliate disclosure</a>
+        <a href="privacy.html" data-i18n="footerPrivacyPolicy">Privacy policy</a>
+        <a href="terms.html" data-i18n="footerTerms">Terms and conditions</a>
       </div>
     </div>
     <div class="footer-bottom">
-      <p>© 2026 Dealora. Independent affiliate publication.</p>
-      <p>Not an AliExpress-owned website. Product data is sourced from available affiliate feeds.</p>
+      <p data-i18n="footerCopyright">© 2026 Dealora. Independent affiliate publication.</p>
+      <p data-i18n="footerNotAliExpress">Not an AliExpress-owned website. Product data is sourced from available affiliate feeds.</p>
     </div>
   </div>
 </footer>

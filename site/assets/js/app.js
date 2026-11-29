@@ -7,38 +7,95 @@
   var I18N = {
     en: {
       home: "Home", deals: "Deals", categories: "Categories", search: "Search products",
-      viewAll: "View all", viewDeal: "View deal on AliExpress", about: "About", contact: "Contact"
+      viewAll: "View all", viewDeal: "View deal on AliExpress", about: "About", contact: "Contact",
+      navHome: "Home", navDeals: "Deals", navCategories: "Categories", navBestselling: "Best sellers", navAbout: "About", navContact: "Contact",
+      brandName: "Dealora", announcement: "", skipContent: "Skip to content", openMenu: "Open menu",
+      searchLabel: "Search products",
+      footerExplore: "Explore", footerTodaysDeals: "Today's deals", footerFlashDeals: "Flash deals",
+      footerBestselling: "Best sellers", footerCategories: "Categories", footerAllProducts: "All products",
+      footerCompany: "Company", footerSearch: "Search", footerPolicies: "Policies",
+      footerAffiliateDisclosure: "Affiliate disclosure", footerPrivacyPolicy: "Privacy policy", footerTerms: "Terms and conditions",
+      footerNote: "An independent AliExpress affiliate publication. We help you find products; AliExpress handles checkout, payment and fulfillment.",
+      footerAffiliateNote: "Some links are affiliate links. We may earn a commission at no additional cost to you.",
+      footerCopyright: "© 2026 Dealora. Independent affiliate publication.",
+      footerNotAliExpress: "Not an AliExpress-owned website. Product data is sourced from available affiliate feeds.",
+      badgeTrending: "Trending", metaReviews: " reviews", metaSold: " sold",
+      ctaViewDeal: "View deal →", ctaDestinationUnavailable: "Destination unavailable",
+      breadcrumbHome: "Home", sectionEmpty: "No published products are available for this section yet.",
+      promoEyebrow: "Featured campaign", ctaExploreEdit: "Explore this edit →"
     },
     ar: {
       home: "الرئيسية", deals: "العروض", categories: "الفئات", search: "ابحث عن المنتجات",
-      viewAll: "عرض الكل", viewDeal: "عرض العرض على علي إكسبريس", about: "من نحن", contact: "اتصل بنا"
+      viewAll: "عرض الكل", viewDeal: "عرض العرض على علي إكسبريس", about: "من نحن", contact: "اتصل بنا",
+      navHome: "الرئيسية", navDeals: "العروض", navCategories: "الفئات", navBestselling: "الأكثر مبيعاً", navAbout: "من نحن", navContact: "اتصل بنا",
+      brandName: "ديوراه", announcement: "", skipContent: "انتقال إلى المحتوى", openMenu: "فتح القائمة",
+      searchLabel: "ابحث عن المنتجات",
+      footerExplore: "استكشف", footerTodaysDeals: "عروض اليوم", footerFlashDeals: "عروض سريعة",
+      footerBestselling: "الأكثر مبيعاً", footerCategories: "الفئات", footerAllProducts: "جميع المنتجات",
+      footerCompany: "الشركة", footerSearch: "البحث", footerPolicies: "السياسات",
+      footerAffiliateDisclosure: "إفصاح الشراكة بالعمولة", footerPrivacyPolicy: "سياسة الخصوصية", footerTerms: "الشروط والأحكام",
+      footerNote: "نشر مستقل للتسويق بالعمولة على علي إكسبريس. نساعدك في العثور على المنتجات؛ تتعامل علي إكسبريس مع الدفع والشحن والتوصيل.",
+      footerAffiliateNote: "بعض الروابط روابط بالعمولة. قد نربح عمولة بدون تكلفة إضافية عليك.",
+      footerCopyright: "© 2026 ديوراه. نشرة تابعة مستقلة.",
+      footerNotAliExpress: "ليست موقعًا مملوكًا لعلي إكسبريس. بيانات المنتجات من مصادرheer متاحة.",
+      badgeTrending: "رائج", metaReviews: " مراجعة", metaSold: " مباع",
+      ctaViewDeal: "عرض الصفقة →", ctaDestinationUnavailable: "الوجهة غير متوفرة",
+      breadcrumbHome: "الرئيسية", sectionEmpty: "لا توجد منتجات منشورة لهذا القسم بعد.",
+      promoEyebrow: "حملة مميزة", ctaExploreEdit: "استعرض هذا الاختيار →"
     }
   };
 
+  function parseLang(value) {
+    return value === "ar" || value === "en" ? value : "";
+  }
+
   function setLang(lang) {
-    var dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    var resolved = parseLang(lang) || "en";
+    var dict = I18N[resolved];
+    document.documentElement.lang = resolved;
+    document.documentElement.dir = resolved === "ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(function (node) {
       var key = node.getAttribute("data-i18n");
       if (dict[key]) node.textContent = dict[key];
     });
     var toggle = document.querySelector("[data-lang-toggle]");
     if (toggle) {
-      toggle.setAttribute("aria-label", lang === "ar" ? "Switch to English" : "التبديل إلى العربية");
-      toggle.textContent = lang === "ar" ? "EN" : "ع";
+      toggle.setAttribute("aria-label", resolved === "ar" ? "Switch to English" : "التبديل إلى العربية");
+      toggle.textContent = resolved === "ar" ? "EN" : "ع";
     }
-    try { localStorage.setItem("dealora-lang", lang); } catch (e) {}
+    try { localStorage.setItem("dealora-lang", resolved); } catch (e) {}
   }
 
   function initLang() {
+    var params = new URLSearchParams(window.location.search);
+    var requested = parseLang(params.get("lang"));
     var saved = null;
     try { saved = localStorage.getItem("dealora-lang"); } catch (e) {}
-    setLang(saved || document.documentElement.lang || "en");
+    setLang(requested || parseLang(saved) || parseLang(document.documentElement.lang) || "en");
+    preserveLang();
     document.querySelectorAll("[data-lang-toggle]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         setLang(document.documentElement.lang === "ar" ? "en" : "ar");
+        preserveLang();
       });
+    });
+  }
+
+  function preserveLang() {
+    var params = new URLSearchParams(window.location.search);
+    var lang = params.get("lang");
+    if (!lang || (lang !== "en" && lang !== "ar")) return;
+    document.querySelectorAll("a[href]").forEach(function (a) {
+      var href = a.getAttribute("href");
+      if (!href || href.indexOf("#") === 0 || href.indexOf("http") === 0 || href.indexOf("//") === 0 || href.indexOf("mailto:") === 0 || href.indexOf("tel:") === 0) return;
+      try {
+        var url = new URL(href, window.location.href);
+        if (url.origin !== window.location.origin) return;
+      } catch (e) { return; }
+      var sep = href.indexOf("?") >= 0 ? "&" : "?";
+      if (href.indexOf("lang=") < 0) {
+        a.setAttribute("href", href + sep + "lang=" + lang);
+      }
     });
   }
 
@@ -86,10 +143,13 @@
   }
 
   function money(value, currency) {
+    var amount = finiteNumber(value);
+    var code = String(currency || "");
+    if (amount === null || !/^[A-Z]{3}$/.test(code)) return "Price unavailable";
     try {
-      return new Intl.NumberFormat("en-US", { style: "currency", currency: currency || "USD" }).format(value);
+      return new Intl.NumberFormat("en-US", { style: "currency", currency: code }).format(amount);
     } catch (e) {
-      return String(value) + " " + (currency || "");
+      return "Price unavailable";
     }
   }
 
@@ -99,34 +159,235 @@
     });
   }
 
+  function safeHref(value) {
+    var raw = String(value == null ? "" : value).trim();
+    if (!raw || raw.charAt(0) === "/" && raw.charAt(1) === "/") return "";
+    if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(raw)) {
+      try {
+        var url = new URL(raw);
+        if (url.protocol !== "https:" || url.username || url.password) return "";
+        return url.href;
+      } catch (e) { return ""; }
+    }
+    try {
+      var relative = new URL(raw, window.location.href);
+      if (relative.origin !== window.location.origin || relative.protocol === "javascript:") return "";
+      return raw;
+    } catch (e) { return ""; }
+  }
+
+  function safeImageUrl(value) {
+    var href = safeHref(value);
+    return href && /^https:\/\//.test(href) ? href : "";
+  }
+
+  function safeLocalPage(value) {
+    var href = safeHref(value);
+    if (!href) return "";
+    try {
+      var url = new URL(href, window.location.href);
+      if (url.origin !== window.location.origin) return "";
+      return url.pathname.split("/").pop() + (url.search || "");
+    } catch (e) { return ""; }
+  }
+
+  function isAliExpressUrl(value) {
+    var href = safeHref(value);
+    if (!href) return false;
+    try {
+      var url = new URL(href);
+      var host = url.hostname.toLowerCase();
+      return url.protocol === "https:" &&
+        !url.username && !url.password &&
+        (!url.port || url.port === "443") &&
+        (host === "aliexpress.com" || host.endsWith(".aliexpress.com"));
+    } catch (e) { return false; }
+  }
+
+  function finiteNumber(value) {
+    return typeof value === "number" && Number.isFinite(value) ? value : null;
+  }
+
+  function safeText(value) {
+    return typeof value === "string" ? value : "";
+  }
+
   function discount(product) {
-    if (!product.originalPrice || product.originalPrice <= product.price) return 0;
-    return Math.round((1 - product.price / product.originalPrice) * 100);
+    var price = finiteNumber(product.price);
+    var original = finiteNumber(product.originalPrice);
+    if (price === null || original === null || price <= 0 || original <= price) return 0;
+    return Math.round((1 - price / original) * 100);
+  }
+
+  var REVIEWED_FIELDS = ["originalPrice", "rating", "reviewCount", "soldCount", "shipping", "storeName", "variants"];
+
+  function safeReviewedFields(value) {
+    if (!Array.isArray(value)) return [];
+    return value.filter(function (field) {
+      return typeof field === "string" && REVIEWED_FIELDS.indexOf(field) >= 0;
+    });
+  }
+
+  function safeVariants(value) {
+    if (!Array.isArray(value)) return [];
+    var clean = [];
+    value.forEach(function (variant) {
+      if (!variant || typeof variant !== "object" || typeof variant.name !== "string" || !variant.name || !Array.isArray(variant.options)) return;
+      var options = [];
+      variant.options.forEach(function (option) {
+        if (!option || typeof option !== "object" || typeof option.label !== "string" || !option.label) return;
+        var cleanOption = { label: option.label };
+        if (typeof option.priceDelta === "number" && Number.isFinite(option.priceDelta)) {
+          cleanOption.priceDelta = option.priceDelta;
+        }
+        options.push(cleanOption);
+      });
+      if (options.length) clean.push({ name: variant.name, options: options });
+    });
+    return clean;
+  }
+
+  function sanitizeLiveProduct(product) {
+    if (!product || typeof product !== "object") return null;
+    var price = finiteNumber(product.price);
+    if (typeof product.sourceProductId !== "string" || !product.sourceProductId) return null;
+    if (!isAliExpressUrl(product.sourceUrl) || !isAliExpressUrl(product.affiliateUrl)) return null;
+    if (price === null || price <= 0) return null;
+    if (typeof product.currency !== "string" || !/^[A-Z]{3}$/.test(product.currency)) return null;
+    if (typeof product.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug)) return null;
+
+    var rawTags = Array.isArray(product.tags) ? product.tags : [];
+    var tags = rawTags.filter(function (tag) {
+      return typeof tag === "string" && tag.indexOf("import:") !== 0;
+    });
+    var hasProvenance = rawTags.some(function (tag) {
+      return typeof tag === "string" && tag.indexOf("import:") === 0;
+    });
+    if (!hasProvenance) return null;
+
+    var fields = safeReviewedFields(product.reviewedFields);
+    var reviewed = [];
+    var original = null;
+    if (fields.indexOf("originalPrice") >= 0) {
+      original = finiteNumber(product.originalPrice);
+      if (original === null || original <= price) original = null;
+      else reviewed.push("originalPrice");
+    }
+
+    var rating = null;
+    if (fields.indexOf("rating") >= 0) {
+      rating = finiteNumber(product.rating);
+      if (rating === null || rating < 0 || rating > 5) rating = null;
+      else reviewed.push("rating");
+    }
+
+    var reviews = null;
+    if (fields.indexOf("reviewCount") >= 0) {
+      reviews = finiteNumber(product.reviewCount);
+      if (reviews === null || !Number.isInteger(reviews) || reviews < 0) reviews = null;
+      else reviewed.push("reviewCount");
+    }
+
+    var sold = null;
+    if (fields.indexOf("soldCount") >= 0) {
+      sold = finiteNumber(product.soldCount);
+      if (sold === null || !Number.isInteger(sold) || sold < 0) sold = null;
+      else reviewed.push("soldCount");
+    }
+
+    var shipping = "";
+    if (fields.indexOf("shipping") >= 0 && typeof product.shipping === "string") {
+      shipping = product.shipping;
+      reviewed.push("shipping");
+    }
+
+    var storeName = "";
+    if (fields.indexOf("storeName") >= 0 && typeof product.storeName === "string") {
+      storeName = product.storeName;
+      reviewed.push("storeName");
+    }
+
+    var variants = [];
+    if (fields.indexOf("variants") >= 0) {
+      variants = safeVariants(product.variants);
+      if (variants.length) reviewed.push("variants");
+    }
+
+    var categorySlug = typeof product.categorySlug === "string" &&
+      /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.categorySlug) ? product.categorySlug : "";
+
+    // Explicit allowlist: never spread raw JSON into a rendered catalogue object.
+    return {
+      id: safeText(product.id) || product.sourceProductId,
+      slug: product.slug,
+      title: safeText(product.title),
+      shortDescription: safeText(product.shortDescription),
+      description: safeText(product.description),
+      categoryId: safeText(product.categoryId),
+      categorySlug: categorySlug,
+      price: price,
+      originalPrice: original,
+      discount: original !== null ? Math.round((1 - price / original) * 100) : 0,
+      currency: product.currency,
+      images: (Array.isArray(product.images) ? product.images : []).map(safeImageUrl).filter(Boolean).slice(0, 4),
+      rating: rating,
+      reviewCount: reviews,
+      soldCount: sold,
+      shipping: shipping,
+      storeName: storeName,
+      tags: tags,
+      variants: variants,
+      reviewedFields: reviewed,
+      featured: product.featured === true,
+      trending: product.trending === true,
+      affiliateUrl: safeHref(product.affiliateUrl),
+      sourceUrl: safeHref(product.sourceUrl),
+      sourceProductId: product.sourceProductId,
+      createdAt: safeText(product.createdAt)
+    };
   }
 
   function productCard(product) {
-    var image = product.images && product.images[0] ? product.images[0] : "";
+    var image = safeImageUrl(product.images && product.images[0]);
     var meta = [];
-    if (product.rating) meta.push("<span>★ " + esc(product.rating.toFixed(1)) + "</span>");
-    if (product.reviewCount) meta.push("<span>" + esc(product.reviewCount.toLocaleString("en-US")) + " reviews</span>");
-    if (product.soldCount) meta.push("<span>" + esc(product.soldCount.toLocaleString("en-US")) + " sold</span>");
+    var rating = finiteNumber(product.rating);
+    if (rating !== null && rating >= 0 && rating <= 5) {
+      meta.push("<span>★ " + esc(rating.toFixed(1)) + "</span>");
+    }
+    var reviews = finiteNumber(product.reviewCount);
+    if (reviews !== null && Number.isInteger(reviews) && reviews >= 0) {
+      meta.push("<span>" + esc(reviews.toLocaleString("en-US")) + " reviews</span>");
+    }
+    var sold = finiteNumber(product.soldCount);
+    if (sold !== null && Number.isInteger(sold) && sold >= 0) {
+      meta.push("<span>" + esc(sold.toLocaleString("en-US")) + " sold</span>");
+    }
     var badges = "";
     var d = discount(product);
     if (d) badges += '<span class="discount">-' + d + "%</span>";
     if (product.trending) badges += '<span class="discount">Trending</span>';
+    var slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(product.slug || "")) ? product.slug : "";
+    var detail = slug ? '<a href="product-' + esc(slug) + '.html">' + esc(product.title) + "</a>" : esc(product.title);
+    var affiliate = isAliExpressUrl(product.affiliateUrl) ? safeHref(product.affiliateUrl) : "";
+    var deal = affiliate
+      ? '<a href="' + esc(affiliate) + '" rel="nofollow noopener sponsored" target="_blank">View deal →</a>'
+      : '<span>Destination unavailable</span>';
+    var price = finiteNumber(product.price);
+    var original = finiteNumber(product.originalPrice);
     return '<article class="product-card">' +
       '<div class="card-media">' +
         (image ? '<img src="' + esc(image) + '" alt="' + esc(product.title) + '" loading="lazy">' : "") +
         '<div class="card-badges">' + badges + "</div>" +
       "</div>" +
       '<div class="card-body">' +
-        '<h3 class="card-title"><a href="product-' + esc(product.slug) + '.html">' + esc(product.title) + "</a></h3>" +
+        '<h3 class="card-title">' + detail + "</h3>" +
         (meta.length ? '<div class="meta-row">' + meta.join("") + "</div>" : "") +
         '<div class="card-price"><span class="price">' + esc(money(product.price, product.currency)) + "</span>" +
-        (product.originalPrice ? '<span class="original">' + esc(money(product.originalPrice, product.currency)) + "</span>" : "") +
+        (original !== null && price !== null && original > price
+          ? '<span class="original">' + esc(money(product.originalPrice, product.currency)) + "</span>"
+          : "") +
         "</div>" +
-        '<div class="card-foot"><span>' + esc(product.shipping || "") + "</span>" +
-        '<a href="' + esc(product.affiliateUrl) + '" rel="nofollow noopener sponsored" target="_blank">View deal →</a></div>' +
+        '<div class="card-foot"><span>' + esc(product.shipping || "") + "</span>" + deal + "</div>" +
       "</div>" +
     "</article>";
   }
@@ -148,7 +409,7 @@
       if (kind === "bestselling") products.sort(function (a, b) { return (b.soldCount || 0) - (a.soldCount || 0); });
       if (kind === "latest") products.sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
       if (node.getAttribute("data-limit")) products = products.slice(0, Number(node.getAttribute("data-limit")));
-      node.innerHTML = products.length ? products.map(productCard).join("") : '<p class="notice">No published products are available for this section yet.</p>';
+      node.innerHTML = products.length ? products.map(productCard).join("") : '<p class="notice">' + esc(emptyMessage()) + "</p>";
     });
   }
 
@@ -165,8 +426,15 @@
     };
   }
 
+  function emptyMessage(fallback) {
+    if (catalog && catalog.dataStatus === "awaiting_official_import") {
+      return "No verified official products have been published yet.";
+    }
+    return fallback || "No published products are available for this section yet.";
+  }
+
   function gridMarkup(products, empty) {
-    if (!products.length) return '<p class="notice">' + esc(empty || "No published products are available for this section yet.") + "</p>";
+    if (!products.length) return '<p class="notice">' + esc(emptyMessage(empty)) + "</p>";
     return '<div class="grid-products">' + products.map(productCard).join("") + "</div>";
   }
 
@@ -181,21 +449,29 @@
     if (catNode && catalog.categories) {
       catNode.innerHTML = catalog.categories.map(function (c) {
         var count = groups.all.filter(function (p) { return p.categorySlug === c.slug; }).length;
-        return '<a class="category-card" href="products.html?category=' + esc(c.slug) + '">' +
-          '<div class="category-media"><img src="' + esc(c.image) + '" alt="' + esc(c.name) + ' products" loading="lazy"></div>' +
+        var slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(c.slug || "")) ? c.slug : "";
+        var href = slug ? "products.html?category=" + encodeURIComponent(slug) : "products.html";
+        var image = safeImageUrl(c.image);
+        return '<a class="category-card" href="' + esc(href) + '">' +
+          (image ? '<div class="category-media"><img src="' + esc(image) + '" alt="' + esc(c.name) + ' products" loading="lazy"></div>' : "") +
           "<strong>" + esc(c.name) + "</strong><small>" + count + " published</small></a>";
       }).join("");
     }
     var promoNode = document.querySelector("[data-live-promos]");
     if (promoNode && catalog.banners) {
       promoNode.innerHTML = catalog.banners.map(function (b) {
-        var href = String(b.href || "/deals").replace("/products", "products.html").replace("/deals", "deals.html");
-        return '<article class="promo"><div class="promo-media"><img src="' + esc(b.image) + '" alt="' + esc(b.title) + '" loading="lazy"></div>' +
+        var href = safeLocalPage(b.href);
+        if (!href) return "";
+        var image = safeImageUrl(b.image);
+        return '<article class="promo">' +
+          (image ? '<div class="promo-media"><img src="' + esc(image) + '" alt="' + esc(b.title) + '" loading="lazy"></div>' : "") +
           '<div class="promo-body"><span class="eyebrow">Featured campaign</span><h3>' + esc(b.title) + "</h3><p>" + esc(b.subtitle) + "</p>" +
           '<a class="card-link" href="' + esc(href) + '">Explore this edit →</a></div></article>';
       }).join("");
     }
   }
+
+  var catalogFiltersInitialised = false;
 
   function initCatalogFilters() {
     var form = document.getElementById("catalog-filters");
@@ -214,15 +490,15 @@
       });
       gridWrap.innerHTML = gridMarkup(products);
       if (count) count.textContent = products.length + " result" + (products.length === 1 ? "" : "s");
+    }
+    if (!catalogFiltersInitialised) {
       var params = new URLSearchParams(window.location.search);
       var initial = params.get("category");
-      if (initial && cat && !cat.value) {
-        cat.value = initial;
-        apply();
-      }
+      if (cat && initial) cat.value = initial;
+      catalogFiltersInitialised = true;
+      if (q) q.addEventListener("input", apply);
+      if (cat) cat.addEventListener("change", apply);
     }
-    if (q) q.addEventListener("input", apply);
-    if (cat) cat.addEventListener("change", apply);
     apply();
   }
 
@@ -237,7 +513,7 @@
     });
     var count = document.querySelector("[data-result-count]");
     if (count) count.textContent = products.length + " result" + (products.length === 1 ? "" : "s");
-    grid.innerHTML = products.length ? products.map(productCard).join("") : '<p class="notice">No published products matched your search.</p>';
+    grid.innerHTML = products.length ? products.map(productCard).join("") : '<p class="notice">' + esc(emptyMessage("No published products matched your search.")) + "</p>";
   }
 
   function initGallery() {
@@ -255,8 +531,15 @@
     fetch(apiBase.replace(/\/$/, "") + "/content", { cache: "no-store" })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
-        if (!data || !data.products) return;
-        catalog = Object.assign({}, catalog || {}, data);
+        if (!data || !Array.isArray(data.products) || data.dataStatus !== "verified_official_import") return;
+        var verified = data.products.map(sanitizeLiveProduct).filter(Boolean);
+        // Categories and banners stay from the reviewed static catalog until a
+        // separate live-content contract is verified for those collections.
+        catalog = Object.assign({}, catalog || {}, {
+          dataStatus: "verified_official_import",
+          publishedProductCount: verified.length,
+          products: verified,
+        });
         renderTargets();
         refreshLiveGrids();
         initCatalogFilters();

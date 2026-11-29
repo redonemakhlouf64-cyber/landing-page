@@ -24,10 +24,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v7
 
+      - name: Validate published catalogue and link safety
+        run: python3 scripts/validate-landing.py
+
       - name: Upload static site
         uses: actions/upload-pages-artifact@v5
         with:
           path: site
+          include-hidden-files: true
 
       - name: Deploy to GitHub Pages
         id: deployment
